@@ -33,6 +33,17 @@ public class EnemyAI : MonoBehaviour
 
     private float patrolStoppingDistance;
 
+    [Header("Configuracion de miedo")]
+
+    [SerializeField, Min(0.1f)]
+    private float scaredDuration = 3f;
+
+    [SerializeField]
+    private float scaredTimer;
+
+    public bool IsScared =>
+        currentState == EnemyState.Scared;
+
     [Header("Estado actual - Debug")]
 
     [SerializeField]
@@ -87,8 +98,12 @@ public class EnemyAI : MonoBehaviour
            case EnemyState.Chase:
                UpdateChase();
                break;
+
+            case EnemyState.Scared:
+                UpdateScared();
+                break;
         }
-   }
+    }
 
     // Comportamiento durante el patrullaje
     private void UpdatePatrol()
@@ -103,7 +118,7 @@ public class EnemyAI : MonoBehaviour
 
     // Comportamiento durante la sospecha
     private void UpdateSuspicious()
-{
+    {
         if (!vision.CanSeePlayer || vision.Player == null)
         {
             ChangeState(EnemyState.Patrol);
@@ -125,88 +140,154 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
-    // Administrar las transiciones entre estados
-    
-private void ChangeState(EnemyState newState)
-{
-    if (currentState == newState)
-        return;
-
-    currentState = newState;
-
-    switch (currentState)
+    // Controlar la duracion del aturdimiento
+    private void UpdateScared()
     {
-        case EnemyState.Patrol:
-            
-            respondingToAlert = false;
-            alertTarget = null;
-            
-            suspicionTimer = 0f;
+        scaredTimer -= Time.deltaTime;
 
-            agent.updateRotation = true;
-
-            agent.stoppingDistance =
-                patrolStoppingDistance;
-
-            patrol.StartPatrol();
-
-            break;
-
-        case EnemyState.Suspicious:
-
-            patrol.StopPatrol();
-
-            suspicionTimer = 0f;
-
-            agent.updateRotation = false;
-
-            break;
-
-        
-        case EnemyState.Chase:
-
-            patrol.StopPatrol();
-
-            agent.speed = chaseSpeed;
-
-            agent.stoppingDistance =
-                chaseStoppingDistance;
-
-            agent.updateRotation = false;
-
-            repathTimer = 0f;
-
-        if (agent.isOnNavMesh)
+        if (scaredTimer <= 0f)
         {
-            agent.isStopped = false;
+            scaredTimer = 0f;
+            ChangeState(EnemyState.Patrol);
         }
+    }
 
-        // Capturar al jugador al confirmar la deteccion
+    // Recibir el efecto del rugido del jugador
+    public void GetScared()
+    {
+        // Comprobar que el enemigo este disponible
+        if (!isActiveAndEnabled || !agent.isOnNavMesh)
+            return;
+
+        // Evitar aplicar el efecto si la partida termino
+        if (GameOverManager.Instance != null &&
+            GameOverManager.Instance.IsGameOver)
+            return;
+
+        // Evitar interrumpir una captura ya confirmada
         if (vision.Player != null)
         {
             PlayerCapture playerCapture =
                 vision.Player.GetComponentInParent<PlayerCapture>();
 
-            if (playerCapture != null)
-            {
-                playerCapture.Capture();
-            }
-            else
-            {
-                Debug.LogWarning(
-                    "No se encontro PlayerCapture en el jugador.");
-            }
+            if (playerCapture != null && playerCapture.IsCaptured)
+                return;
         }
 
-        break;
+        // Evitar aplicar varias veces el mismo efecto
+        if (currentState == EnemyState.Scared)
+            return;
 
+        // Activar el estado de aturdimiento
+        ChangeState(EnemyState.Scared);
     }
 
-    Debug.Log(
-        gameObject.name + " - Estado: " +
-        currentState,
-        this);
-}
+    // Administrar las transiciones entre estados
+    
+    private void ChangeState(EnemyState newState)
+    {
+        if (currentState == newState)
+            return;
+
+        currentState = newState;
+
+        switch (currentState)
+        {
+            case EnemyState.Patrol:
+            
+                respondingToAlert = false;
+                alertTarget = null;
+            
+                suspicionTimer = 0f;
+
+                agent.updateRotation = true;
+
+                agent.stoppingDistance =
+                    patrolStoppingDistance;
+
+                patrol.StartPatrol();
+
+                break;
+
+            case EnemyState.Suspicious:
+
+                patrol.StopPatrol();
+
+                suspicionTimer = 0f;
+
+                agent.updateRotation = false;
+
+                break;
+
+        
+            case EnemyState.Chase:
+
+                patrol.StopPatrol();
+ 
+                agent.speed = chaseSpeed;
+
+                agent.stoppingDistance =
+                    chaseStoppingDistance;
+
+                agent.updateRotation = false;
+
+                repathTimer = 0f;
+
+            if (agent.isOnNavMesh)
+            {
+                agent.isStopped = false;
+            }
+
+            // Capturar al jugador al confirmar la deteccion
+            if (vision.Player != null)
+            {
+                PlayerCapture playerCapture =
+                    vision.Player.GetComponentInParent<PlayerCapture>();
+
+                if (playerCapture != null)
+                {
+                    playerCapture.Capture();
+                }
+                else
+                {
+                    Debug.LogWarning(
+                        "No se encontro PlayerCapture en el jugador.");
+                }
+            }
+
+            break;
+
+            case EnemyState.Scared:
+
+            // Interrumpir el patrullaje
+            patrol.StopPatrol();
+
+            // Reiniciar el progreso de sospecha
+            suspicionTimer = 0f;
+
+            // Inicializar el tiempo de aturdimiento
+            scaredTimer = scaredDuration;
+
+            // Impedir la rotacion automatica
+            agent.updateRotation = false;
+
+            // Detener completamente al enemigo
+            if (agent.isOnNavMesh)
+            {
+                agent.ResetPath();
+                agent.isStopped = true;
+                agent.velocity = Vector3.zero;
+            }
+
+            break;
+
+        }
+
+        Debug.Log(
+            gameObject.name + " - Estado: " +
+            currentState,
+            this);
+    }
 
     // Rotar horizontalmente hacia una posicion
     private void LookAtPosition(Vector3 position)
@@ -239,13 +320,14 @@ private void ChangeState(EnemyState newState)
 
         // Comprobar disponibilidad del guardia
         if (target == null ||
-            !isActiveAndEnabled ||
-            !agent.isOnNavMesh ||
-            currentState == EnemyState.Chase ||
-            respondingToAlert)
-        {
-            return false;
-        }
+        !isActiveAndEnabled ||
+        !agent.isOnNavMesh ||
+        currentState == EnemyState.Chase ||
+        currentState == EnemyState.Scared ||
+        respondingToAlert)
+    {
+        return false;
+    }
 
         // Verificar que sea el jugador correspondiente
         if (target != vision.Player)
@@ -304,9 +386,13 @@ private void ChangeState(EnemyState newState)
             return false;
         }
 
-        // Evitar interrumpir una persecucion existente
-        if (currentState == EnemyState.Chase)
+        
+        // Evitar interrumpir una persecucion o un aturdimiento
+        if (currentState == EnemyState.Chase ||
+            currentState == EnemyState.Scared)
+        {
             return false;
+        }
 
         // Comprobar que el objetivo corresponde al jugador
         if (target != vision.Player)

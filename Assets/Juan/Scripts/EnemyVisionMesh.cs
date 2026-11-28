@@ -31,6 +31,7 @@ public class EnemyVisionMesh : MonoBehaviour
     private Mesh groundVisionMesh;
 
     [Header("Colores del campo de vision")]
+
     [SerializeField] private Color patrolColor =
         new Color(0f, 1f, 0f, 0.25f);
 
@@ -38,7 +39,10 @@ public class EnemyVisionMesh : MonoBehaviour
         new Color(1f, 0f, 0f, 0.35f);
 
     [SerializeField] private Color suspiciousColor =
-    new Color(1f, 1f, 0f, 0.35f);
+        new Color(1f, 1f, 0f, 0.35f);
+
+    [SerializeField] private Color scaredColor =
+        new Color(0.6f, 0f, 1f, 0.35f);
 
     private EnemyAI enemyAI;
     private StaticEnemyAI staticEnemyAI;
@@ -363,6 +367,7 @@ public class EnemyVisionMesh : MonoBehaviour
         }
 
         // Asignar el color correspondiente al estado
+        // Asignar el color correspondiente al estado
         switch (state)
         {
             case EnemyState.Patrol:
@@ -380,6 +385,12 @@ public class EnemyVisionMesh : MonoBehaviour
             case EnemyState.Chase:
 
                 currentColor = detectedColor;
+
+                break;
+
+            case EnemyState.Scared:
+
+                currentColor = scaredColor;
 
                 break;
         }

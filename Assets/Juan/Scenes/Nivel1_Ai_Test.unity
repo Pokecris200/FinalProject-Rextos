@@ -3080,6 +3080,14 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 3775670213420832882, guid: cf67d71a8bb50a948a3c9a4e15e4499b, type: 3}
+      propertyPath: _roarAction
+      value: 
+      objectReference: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    - target: {fileID: 7251500339424501037, guid: cf67d71a8bb50a948a3c9a4e15e4499b, type: 3}
+      propertyPath: _roarLayers.m_Bits
+      value: 64
+      objectReference: {fileID: 0}
     - target: {fileID: 8829426905629002678, guid: cf67d71a8bb50a948a3c9a4e15e4499b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 24.42
@@ -3127,6 +3135,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1687888857247366236, guid: cf67d71a8bb50a948a3c9a4e15e4499b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2143497403}
+    - targetCorrespondingSourceObject: {fileID: 1687888857247366236, guid: cf67d71a8bb50a948a3c9a4e15e4499b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2143497404}
   m_SourcePrefab: {fileID: 100100000, guid: cf67d71a8bb50a948a3c9a4e15e4499b, type: 3}
 --- !u!1 &1814150786
 GameObject:
@@ -4167,6 +4178,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCapture
   isCaptured: 0
+--- !u!114 &2143497404
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2125462174}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30a886d401118634a926cec684c06f3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerRoar
+  _cooldownDuration: 1
+  _detectionRadius: 2
+  _roarLayers:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!1001 &65400487363648380
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4309,6 +4337,7 @@ MonoBehaviour:
   patrolColor: {r: 0, g: 1, b: 0, a: 0.25}
   detectedColor: {r: 1, g: 0, b: 0, a: 0.35}
   suspiciousColor: {r: 1, g: 1, b: 0, a: 0.35}
+  scaredColor: {r: 0.6, g: 0, b: 1, a: 0.35}
 --- !u!135 &3058660445363801568
 SphereCollider:
   m_ObjectHideFlags: 0
