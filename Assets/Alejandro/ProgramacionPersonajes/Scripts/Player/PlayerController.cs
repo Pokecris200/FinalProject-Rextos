@@ -61,8 +61,8 @@ public class PlayerController : MonoBehaviour
         _dragAction.action.canceled -= OnDragCanceled;
         _disguiseAction.action.performed -= OnDisguisePerformed;
         _disguiseAction.action.canceled -= OnDisguiseCanceled;
-        _roarAction.action.performed += OnRoarPerformed;
-        _roarAction.action.canceled += OnRoarCanceled;
+        _roarAction.action.performed -= OnRoarPerformed;
+        _roarAction.action.canceled -= OnRoarCanceled;
 
 
 

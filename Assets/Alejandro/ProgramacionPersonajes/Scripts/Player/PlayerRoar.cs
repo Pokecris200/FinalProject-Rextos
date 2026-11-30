@@ -65,8 +65,7 @@ public class PlayerRoar : MonoBehaviour
                 continue;
             }
             Debug.Log("Enviando susto");
-            //Nota: Remover comentario luego de implementar GetScared() en EnemyAI
-            //candidate.GetScared();
+            candidate.GetScared();
             
         }
         _isRoaring = true;
