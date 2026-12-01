@@ -1,6 +1,7 @@
 
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(NavMeshAgent))]
 [RequireComponent(typeof(EnemyPatrol))]
@@ -556,6 +557,6 @@ public class EnemyAI : MonoBehaviour
         return true;
     }
 
-
+    
 
 }
