@@ -37,7 +37,7 @@ public class PlayerRoar : MonoBehaviour
         }
     }
 
-    /// <summary>Stuns enemies in range. Returns true if one was grabbed.</summary>
+    /// <summary>Stuns enemies in range. Returns true if one was reached.</summary>
     public bool TryRoar()
     {
         if (IsRoaring)
@@ -72,7 +72,7 @@ public class PlayerRoar : MonoBehaviour
         return true;
     }
 
-    /// <summary>Releases the current object (it stays frozen where it is).</summary>
+    /// <summary> Debug Option for roar, pending proper implementation.</summary>
     public void StopRoaring()
     {
         if (!IsRoaring)

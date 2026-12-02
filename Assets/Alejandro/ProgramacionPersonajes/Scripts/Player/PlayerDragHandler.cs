@@ -1,44 +1,50 @@
 using UnityEngine;
 
-/// <summary>
-/// Finds a nearby IDraggable and moves it along with the player,
-/// keeping the offset (direction and distance) it had when the drag started.
-/// </summary>
-[RequireComponent(typeof(Rigidbody))]
+
+// Finds a nearby IDraggable and moves it along with the player,
+// keeping the offset (direction and distance) it had when the drag started.
+
+[RequireComponent(typeof(CharacterController))]
 public class PlayerDragHandler : MonoBehaviour
 {
     [SerializeField] private float _detectionRadius = 2f;
     [SerializeField] private LayerMask _draggableLayers = ~0;
 
-    private Rigidbody _playerRigidbody;
+    [Tooltip("Maximum speed used to close the gap between the object and its target position.")]
+    [SerializeField] private float _maxFollowSpeed = 10f;
+
+    private CharacterController _characterController;
     private IDraggable _currentDraggable;
     private Vector3 _dragOffset; // World-space offset from the player to the object at grab time.
 
-    public bool IsDragging => _currentDraggable != null;
+    public bool isDragging => _currentDraggable != null; 
 
     private void Awake()
     {
-        _playerRigidbody = GetComponent<Rigidbody>();
+        _characterController = GetComponent<CharacterController>();
     }
 
     private void OnValidate()
     {
         _detectionRadius = Mathf.Max(0f, _detectionRadius);
+        _maxFollowSpeed = Mathf.Max(0f, _maxFollowSpeed);
+
     }
 
-    /// <summary>Grabs the closest draggable in range. Returns true if one was grabbed.</summary>
+    // Grabs the closest draggable in range. Returns true if one was grabbed.
     public bool TryStartDrag()
     {
-        if (IsDragging)
+        if (isDragging)
         {
             return false;
         }
 
+        //Looks for draggable objects within reach
         Collider[] hits = Physics.OverlapSphere(
             transform.position, _detectionRadius, _draggableLayers, QueryTriggerInteraction.Ignore);
 
         IDraggable closest = null;
-        float closestSqrDistance = float.MaxValue;
+        float closestSqrDistance = float.MaxValue; //Used to check closest draggable object.
 
         foreach (Collider hit in hits)
         {
@@ -48,14 +54,16 @@ public class PlayerDragHandler : MonoBehaviour
                 continue;
             }
 
+            //Calculates distance to each draggable object within the reach...
             float sqrDistance = (candidate.DragRigidbody.position - transform.position).sqrMagnitude;
-            if (sqrDistance < closestSqrDistance)
+            // and stores the shortest distance among all of them to drag that object
+            if (sqrDistance < closestSqrDistance) 
             {
                 closestSqrDistance = sqrDistance;
                 closest = candidate;
             }
         }
-
+        // If no draggable object is within reach, exits early
         if (closest == null)
         {
             return false;
@@ -68,10 +76,10 @@ public class PlayerDragHandler : MonoBehaviour
         return true;
     }
 
-    /// <summary>Releases the current object (it stays frozen where it is).</summary>
+    //Releases the current object (it stays frozen where it is).
     public void StopDrag()
     {
-        if (!IsDragging)
+        if (!isDragging)
         {
             return;
         }
@@ -82,7 +90,7 @@ public class PlayerDragHandler : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (!IsDragging)
+        if (!isDragging)
         {
             return;
         }
@@ -90,8 +98,13 @@ public class PlayerDragHandler : MonoBehaviour
         Rigidbody draggedBody = _currentDraggable.DragRigidbody;
         Vector3 targetPosition = transform.position + _dragOffset;
 
-        // Match the player's velocity and add a correction that closes any gap to the target.
+        // Correction that closes the gap to the target. It is clamped so a blocked object
+        // (wall, slope mismatch) never builds up a huge velocity.Using fixedDeltaTime for
+        // physics simulation purposes
         Vector3 correction = (targetPosition - draggedBody.position) / Time.fixedDeltaTime;
-        draggedBody.linearVelocity = _playerRigidbody.linearVelocity + correction;
+        correction = Vector3.ClampMagnitude(correction, _maxFollowSpeed);
+
+        // Match the player's velocity and add the clamped correction.
+        draggedBody.linearVelocity = _characterController.velocity + correction;
     }
 }
