@@ -19,11 +19,15 @@ public class PlayerMovement : MonoBehaviour
     [Tooltip("Speed at which the player slides down slopes above the slope limit.")]
     [SerializeField] private float _slideSpeed = 6f;
 
+    [Tooltip("Rotation speed in degrees per second when turning toward movement input.")]
+    [SerializeField] private float _rotationSpeed = 720f;
+
     // Ground surface touched during the last Move(), used to detect slopes that are too steep.
     private Vector3 _groundNormal = Vector3.up;
     private bool _isGrounded;
 
     private CharacterController _characterController;
+    private CameraTransitionManager _cameraManager;
     private Vector2 _direction;
     private float _verticalVelocity;
 
@@ -37,21 +41,16 @@ public class PlayerMovement : MonoBehaviour
     // Note: True while the movement input is not zero.
     public bool isMoving => _direction.sqrMagnitude > 0f;
 
+    // Current commanded horizontal speed (0 when idle).
+    public float currentSpeed => _direction.magnitude * speed;
+
     private void Awake()
     {
         _characterController = GetComponent<CharacterController>();
+        _cameraManager = FindFirstObjectByType<CameraTransitionManager>();
 
         // Default to 0f to prevent "erasure" of small movements.
         _characterController.minMoveDistance = 0f;
-
-        // Permitir el movimiento vertical y la gravedad.
-        _rigidbody.constraints &=
-            ~RigidbodyConstraints.FreezePositionY;
-
-        // Evitar que el personaje se vuelque.
-        _rigidbody.constraints |=
-            RigidbodyConstraints.FreezeRotationX |
-            RigidbodyConstraints.FreezeRotationZ;
     }
 
     private void OnValidate()
@@ -59,6 +58,7 @@ public class PlayerMovement : MonoBehaviour
         _speed = Mathf.Max(0f, _speed);
         _gravity = Mathf.Max(0f, _gravity);
         _slideSpeed = Mathf.Max(0f, _slideSpeed);
+        _rotationSpeed = Mathf.Max(0f, _rotationSpeed);
     }
 
     //Sets the movement direction. X will be mapped to world X, Y will be mapped to world Z
@@ -69,8 +69,19 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        // Convert the 2D input to the horizontal plane (Y stays at 0).
-        Vector3 horizontalVelocity = new Vector3(_direction.x, 0f, _direction.y) * speed;
+        // Convert the 2D input to the horizontal plane relative to the active camera.
+        Vector3 moveDirection = GetHorizontalMoveDirection();
+        Vector3 horizontalVelocity = moveDirection * speed;
+
+        if (moveDirection.sqrMagnitude > 0.0001f)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(moveDirection, Vector3.up);
+            transform.rotation = Quaternion.RotateTowards(
+                transform.rotation,
+                targetRotation,
+                _rotationSpeed * Time.deltaTime
+            );
+        }
         
         // Gravity, with a small constant push while grounded.
         if (_characterController.isGrounded && _verticalVelocity < 0f)
@@ -104,6 +115,33 @@ public class PlayerMovement : MonoBehaviour
             _groundNormal = hit.normal;
             _isGrounded = true;
         }
+    }
+
+    private Vector3 GetHorizontalMoveDirection()
+    {
+        Camera activeCamera = (_cameraManager != null && _cameraManager.CurrentCamera != null)
+            ? _cameraManager.CurrentCamera
+            : Camera.main;
+
+        if (activeCamera == null)
+        {
+            return new Vector3(_direction.x, 0f, _direction.y);
+        }
+
+        Vector3 forward = activeCamera.transform.forward;
+        forward.y = 0f;
+        if (forward.sqrMagnitude < 0.0001f)
+        {
+            forward = activeCamera.transform.up;
+            forward.y = 0f;
+        }
+        forward.Normalize();
+
+        Vector3 right = activeCamera.transform.right;
+        right.y = 0f;
+        right.Normalize();
+
+        return right * _direction.x + forward * _direction.y;
     }
 
 }

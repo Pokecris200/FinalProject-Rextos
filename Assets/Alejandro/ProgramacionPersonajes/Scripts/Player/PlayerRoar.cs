@@ -40,10 +40,12 @@ public class PlayerRoar : MonoBehaviour
     /// <summary>Stuns enemies in range. Returns true if one was reached.</summary>
     public bool TryRoar()
     {
-        if (IsRoaring)
+        if (IsRoaring || IsOnCooldown)
         {
             return false;
         }
+
+        _isRoaring = true;
 
         Collider[] hits = Physics.OverlapSphere(
             transform.position, _detectionRadius, _roarLayers, QueryTriggerInteraction.Ignore);
@@ -56,9 +58,9 @@ public class PlayerRoar : MonoBehaviour
         }
 
         ///Stuns each enemy in range of the roar
+        bool scaredAny = false;
         foreach (Collider hit in hits)
         {
-            
             EnemyAI candidate = hit.GetComponentInParent<EnemyAI>();
             if (candidate == null)
             {
@@ -66,10 +68,10 @@ public class PlayerRoar : MonoBehaviour
             }
             Debug.Log("Enviando susto");
             candidate.GetScared();
-            
+            scaredAny = true;
         }
-        _isRoaring = true;
-        return true;
+
+        return scaredAny;
     }
 
     /// <summary> Debug Option for roar, pending proper implementation.</summary>

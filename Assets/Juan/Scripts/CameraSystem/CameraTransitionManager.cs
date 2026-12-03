@@ -27,6 +27,9 @@ public class CameraTransitionManager : MonoBehaviour
             return;
         }
 
+        if (CurrentCamera == levelCameras[cameraIndex])
+            return;
+
         foreach (Camera levelCamera in levelCameras)
         {
             if (levelCamera != null)

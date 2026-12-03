@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -18,11 +19,23 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private InputActionReference _disguiseAction;  // Button (hold to change disguise)
     [SerializeField] private InputActionReference _roarAction;  // Button (hold to change disguise)
 
+    private static readonly int SpeedHash = Animator.StringToHash("Speed");
+    private static readonly int WalkHash = Animator.StringToHash("Walk");
+    private static readonly int RugirHash = Animator.StringToHash("Rugir");
+    private static readonly int RoarHash = Animator.StringToHash("Roar");
+    private static readonly int PosarHash = Animator.StringToHash("Posar");
+    private static readonly int PoseHash = Animator.StringToHash("Pose");
+    private static readonly int PushHash = Animator.StringToHash("Push");
+
     private PlayerMovement _movement;
     private PlayerDragHandler _dragHandler;
     private PlayerDisguiseHandler _disguiseHandler;
     private PlayerColorChanger _colorChanger;
     private PlayerRoar _roar;
+
+    private Animator _activeAnimator;
+    private RuntimeAnimatorController _cachedController;
+    private readonly HashSet<int> _availableAnimatorParams = new HashSet<int>();
 
 
     private void Awake()
@@ -108,18 +121,71 @@ public class PlayerController : MonoBehaviour
     private void OnDisguiseCanceled(InputAction.CallbackContext context)
     {
         _disguiseHandler.Deactivate();
+        if (!_roar.IsRoaring)
+        {
+            _movement.SetDirection(_moveAction.action.ReadValue<Vector2>());
+        }
     }
 
     private void OnRoarPerformed(InputAction.CallbackContext context)
     {
         Debug.Log("Roar activated");
+        _movement.SetDirection(Vector2.zero);
         _roar.TryRoar();
     }
 
     private void OnRoarCanceled(InputAction.CallbackContext context)
     {
         _roar.StopRoaring();
+        if (!_disguiseHandler.isDisguiseActive)
+        {
+            _movement.SetDirection(_moveAction.action.ReadValue<Vector2>());
+        }
         Debug.Log("Roar Button released");
+    }
+
+    private void LateUpdate()
+    {
+        UpdateActiveModelAnimator();
+    }
+
+    private void UpdateActiveModelAnimator()
+    {
+        if (_activeAnimator == null || !_activeAnimator.gameObject.activeInHierarchy)
+        {
+            _activeAnimator = GetComponentInChildren<Animator>(false);
+            _cachedController = null;
+        }
+
+        if (_activeAnimator == null || _activeAnimator.runtimeAnimatorController == null)
+        {
+            return;
+        }
+
+        if (_cachedController != _activeAnimator.runtimeAnimatorController)
+        {
+            _cachedController = _activeAnimator.runtimeAnimatorController;
+            _availableAnimatorParams.Clear();
+
+            foreach (AnimatorControllerParameter param in _activeAnimator.parameters)
+            {
+                _availableAnimatorParams.Add(param.nameHash);
+            }
+        }
+
+        bool isDisguised = _disguiseHandler.isDisguiseActive;
+        bool isRoaring = _roar.IsRoaring;
+        bool isDragging = _dragHandler.isDragging;
+        bool isMoving = _movement.isMoving && !isDisguised && !isRoaring;
+        float speed = isMoving ? _movement.currentSpeed : 0f;
+
+        if (_availableAnimatorParams.Contains(SpeedHash)) _activeAnimator.SetFloat(SpeedHash, speed);
+        if (_availableAnimatorParams.Contains(WalkHash)) _activeAnimator.SetBool(WalkHash, isMoving);
+        if (_availableAnimatorParams.Contains(RugirHash)) _activeAnimator.SetBool(RugirHash, isRoaring);
+        if (_availableAnimatorParams.Contains(RoarHash)) _activeAnimator.SetBool(RoarHash, isRoaring);
+        if (_availableAnimatorParams.Contains(PosarHash)) _activeAnimator.SetBool(PosarHash, isDisguised);
+        if (_availableAnimatorParams.Contains(PoseHash)) _activeAnimator.SetBool(PoseHash, isDisguised);
+        if (_availableAnimatorParams.Contains(PushHash)) _activeAnimator.SetBool(PushHash, isDragging);
     }
 
     public bool IsDisguised()

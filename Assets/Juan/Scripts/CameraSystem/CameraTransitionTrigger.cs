@@ -12,12 +12,25 @@ public class CameraTransitionTrigger : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        TrySwitchCamera(other);
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+        TrySwitchCamera(other);
+    }
+
+    private void TrySwitchCamera(Collider other)
+    {
         // Verificar que el objeto detectado sea el jugador.
         if (player == null || cameraManager == null)
             return;
 
-        if (other.transform == player ||
-            other.transform.IsChildOf(player))
+        bool isPlayer = other.transform == player
+            || other.transform.IsChildOf(player)
+            || (other.attachedRigidbody != null && other.attachedRigidbody.transform == player);
+
+        if (isPlayer)
         {
             // Activar la camara correspondiente al nivel.
             cameraManager.SwitchCamera(targetCameraIndex);
