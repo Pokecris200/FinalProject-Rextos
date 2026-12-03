@@ -5,7 +5,10 @@ using UnityEngine.EventSystems;
 public class PlayerInteraction : MonoBehaviour
 {
     [Header("Referencias")]
-    [SerializeField] private Camera interactionCamera;
+    [SerializeField] private CameraTransitionManager cameraManager;
+
+    private Camera interactionCamera;
+
     [SerializeField] private InteractionUI interactionUI;
 
     [Header("Configuracion del Raycast")]
@@ -17,12 +20,25 @@ public class PlayerInteraction : MonoBehaviour
 
     private void Awake()
     {
-        if (interactionCamera == null)
-            interactionCamera = Camera.main;
+        if (cameraManager == null)
+            cameraManager = FindFirstObjectByType<CameraTransitionManager>();
+
+        if (interactionUI == null)
+            interactionUI = FindFirstObjectByType<InteractionUI>();
     }
 
     private void Update()
     {
+        Camera activeCamera = cameraManager != null
+        ? cameraManager.CurrentCamera
+        : Camera.main;
+
+    // Actualizar la camara cuando ocurre una transicion.
+    if (interactionCamera != activeCamera)
+    {
+        ClearHighlight();
+        interactionCamera = activeCamera;
+    }
         // Validar las referencias necesarias.
         if (Mouse.current == null ||
             interactionCamera == null ||

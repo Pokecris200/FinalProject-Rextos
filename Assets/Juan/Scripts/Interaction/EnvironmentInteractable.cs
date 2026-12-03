@@ -19,13 +19,27 @@ public class EnvironmentInteractable : MonoBehaviour
     // Comprueba si el jugador puede interactuar.
     public bool CanInteract(Vector3 playerPosition)
     {
-        if (!isActiveAndEnabled || !interactionEnabled || data == null)
+        if (!isActiveAndEnabled ||
+            !interactionEnabled ||
+            data == null)
+        {
             return false;
+        }
 
-        float distance = Vector3.Distance(
-            playerPosition,
-            transform.position
+        // Posicion horizontal del jugador.
+        Vector2 playerXZ = new Vector2(
+            playerPosition.x,
+            playerPosition.z
         );
+
+        // Posicion horizontal del objeto interactivo.
+        Vector2 objectXZ = new Vector2(
+            transform.position.x,
+            transform.position.z
+        );
+
+        // Calcular la distancia sin considerar la altura.
+        float distance = Vector2.Distance(playerXZ, objectXZ);
 
         return distance <= interactionDistance;
     }
