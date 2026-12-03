@@ -37,7 +37,7 @@ public class PlayerRoar : MonoBehaviour
         }
     }
 
-    /// <summary>Stuns enemies in range. Returns true if one was grabbed.</summary>
+    /// <summary>Stuns enemies in range. Returns true if one was reached.</summary>
     public bool TryRoar()
     {
         if (IsRoaring)
@@ -51,25 +51,28 @@ public class PlayerRoar : MonoBehaviour
         ///Confirm enemies reached, exits early if none
         if (hits == null || hits.Length == 0)
         {
+            Debug.Log("No enemy in range for roar");
             return false;
         }
 
         ///Stuns each enemy in range of the roar
         foreach (Collider hit in hits)
         {
-            //Code commented out while code is integrated
-            //EnemyAI candidate = hit.GetComponentInParent<EnemyAI>();
-            //if (candidate == null)
-            //{
-            //    continue;
-            //}
-            //candidate.Stunned();
+            
+            EnemyAI candidate = hit.GetComponentInParent<EnemyAI>();
+            if (candidate == null)
+            {
+                continue;
+            }
+            Debug.Log("Enviando susto");
+            candidate.GetScared();
+            
         }
         _isRoaring = true;
         return true;
     }
 
-    /// <summary>Releases the current object (it stays frozen where it is).</summary>
+    /// <summary> Debug Option for roar, pending proper implementation.</summary>
     public void StopRoaring()
     {
         if (!IsRoaring)
