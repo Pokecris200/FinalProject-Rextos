@@ -44,9 +44,16 @@ public class PlayerMovement : MonoBehaviour
         // Default to 0f to prevent "erasure" of small movements.
         _characterController.minMoveDistance = 0f;
 
+        // Permitir el movimiento vertical y la gravedad.
+        _rigidbody.constraints &=
+            ~RigidbodyConstraints.FreezePositionY;
+
+        // Evitar que el personaje se vuelque.
+        _rigidbody.constraints |=
+            RigidbodyConstraints.FreezeRotationX |
+            RigidbodyConstraints.FreezeRotationZ;
     }
 
-    // Keeps the value valid when it is edited in the Inspector.
     private void OnValidate()
     {
         _speed = Mathf.Max(0f, _speed);
@@ -57,7 +64,6 @@ public class PlayerMovement : MonoBehaviour
     //Sets the movement direction. X will be mapped to world X, Y will be mapped to world Z
     public void SetDirection(Vector2 direction)
     {
-        // Clamp so diagonal or oversized input never exceeds the configured speed.
         _direction = Vector2.ClampMagnitude(direction, 1f);
     }
 

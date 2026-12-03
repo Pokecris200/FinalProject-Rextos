@@ -85,20 +85,36 @@ public class EnemyAI : MonoBehaviour
     }
 
    private void Update()
-   {
-       switch (currentState)
-       {
-           case EnemyState.Patrol:
-               UpdatePatrol();
-               break;
+    {
+        // Ignorar al jugador disfrazado.
+        // Cancelar la sospecha o persecucion si aun no fue capturado.
+        if (vision.IsPlayerDisguised &&
+            (currentState == EnemyState.Suspicious ||
+            currentState == EnemyState.Chase))
+        {
+            PlayerCapture playerCapture =
+                vision.Player.GetComponentInParent<PlayerCapture>();
 
-           case EnemyState.Suspicious:
-               UpdateSuspicious();
-               break;
+            if (playerCapture == null || !playerCapture.IsCaptured)
+            {
+                ChangeState(EnemyState.Patrol);
+                return;
+            }
+        }
 
-           case EnemyState.Chase:
-               UpdateChase();
-               break;
+        switch (currentState)
+        {
+            case EnemyState.Patrol:
+                UpdatePatrol();
+                break;
+
+            case EnemyState.Suspicious:
+                UpdateSuspicious();
+                break;
+
+            case EnemyState.Chase:
+                UpdateChase();
+                break;
 
             case EnemyState.Scared:
                 UpdateScared();
@@ -109,6 +125,10 @@ public class EnemyAI : MonoBehaviour
     // Comportamiento durante el patrullaje
     private void UpdatePatrol()
     {
+        // No iniciar sospecha si el jugador esta disfrazado.
+        if (vision.IsPlayerDisguised)
+            return;
+
         if (vision.CanSeePlayer && vision.Player != null)
         {
             lastKnownPosition = vision.Player.position;
@@ -187,6 +207,14 @@ public class EnemyAI : MonoBehaviour
     
     private void ChangeState(EnemyState newState)
     {
+        // Impedir estados de deteccion si el jugador esta disfrazado.
+        if (vision.IsPlayerDisguised &&
+            (newState == EnemyState.Suspicious ||
+            newState == EnemyState.Chase))
+        {
+            return;
+        }
+
         if (currentState == newState)
             return;
 
@@ -318,6 +346,9 @@ public class EnemyAI : MonoBehaviour
         out float pathDistance)
     {
         pathDistance = Mathf.Infinity;
+        // No calcular rutas hacia un jugador disfrazado.
+        if (vision.IsPlayerDisguised)
+            return false;
 
         // Comprobar disponibilidad del guardia
         if (target == null ||
@@ -380,6 +411,10 @@ public class EnemyAI : MonoBehaviour
     // Recibir una alerta externa de una camara de seguridad
     public bool ReceiveSecurityAlert(Transform target)
     {
+        // Ignorar alertas sobre un jugador disfrazado.
+        if (vision.IsPlayerDisguised)
+            return false;
+            
         if (target == null ||
             !isActiveAndEnabled ||
             !agent.isOnNavMesh)

@@ -29,6 +29,20 @@ public class EnemyVision : MonoBehaviour
     public Transform EyePoint => eyePoint;
     public LayerMask ObstacleMask => obstacleMask;
     public Transform Player => player;
+    // Consultar si el jugador tiene activo el disfraz.
+    public bool IsPlayerDisguised
+    {
+        get
+        {
+            if (player == null)
+                return false;
+
+            PlayerDisguiseHandler disguise =
+                player.GetComponentInParent<PlayerDisguiseHandler>();
+
+            return disguise != null && disguise.isDisguiseActive;
+        }
+    }
     public bool Use3DVision => use3DVision;
 
     public float VerticalViewAngle => verticalViewAngle;
@@ -45,6 +59,10 @@ public class EnemyVision : MonoBehaviour
             return false;
 
         if (!player.gameObject.activeInHierarchy)
+            return false;
+        
+        // Ignorar al jugador mientras este disfrazado.
+        if (IsPlayerDisguised)
             return false;
 
         Vector3 directionToPlayer =
