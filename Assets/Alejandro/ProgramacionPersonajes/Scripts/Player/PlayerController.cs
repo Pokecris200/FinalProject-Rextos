@@ -224,7 +224,23 @@ public class PlayerController : MonoBehaviour
 
     public void GainTorso()
     {
+        // Evita desbloquear la habilidad más de una vez.
+        if (_hasTorso)
+            return;
+
         _hasTorso = true;
+
+        // Si el controlador está activo, habilita el rugido inmediatamente.
+        // Si está desactivado, OnEnable se encargará de habilitarlo.
+        if (isActiveAndEnabled)
+        {
+            _roarAction.action.performed += OnRoarPerformed;
+            _roarAction.action.canceled += OnRoarCanceled;
+
+            _roarAction.action.Enable();
+        }
+
+        Debug.Log("Torso adquirido: habilidad de rugido desbloqueada.");
     }
 
     public void GainArms()
