@@ -9,6 +9,8 @@ public interface IDraggable
     /// <summary>Rigidbody used by the player to move the object while it is dragged.</summary>
     Rigidbody DragRigidbody { get; }
 
+    Collider DragCollider { get; }
+
     /// <summary>Called by the player when the drag begins.</summary>
     void OnDragStarted();
 
