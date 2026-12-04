@@ -718,7 +718,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1434441954
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1402,30 +1402,6 @@ PrefabInstance:
     - target: {fileID: 3723778853044185566, guid: d0fd39f1e46ac5041a6447fa0e52ac92, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4948035939326023237, guid: d0fd39f1e46ac5041a6447fa0e52ac92, type: 3}
-      propertyPath: _bodyPartModels.Array.data[1]._capsuleHeight
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4948035939326023237, guid: d0fd39f1e46ac5041a6447fa0e52ac92, type: 3}
-      propertyPath: _bodyPartModels.Array.data[1]._capsuleRadius
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4948035939326023237, guid: d0fd39f1e46ac5041a6447fa0e52ac92, type: 3}
-      propertyPath: _bodyPartModels.Array.data[2]._capsuleHeight
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4948035939326023237, guid: d0fd39f1e46ac5041a6447fa0e52ac92, type: 3}
-      propertyPath: _bodyPartModels.Array.data[2]._capsuleRadius
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4948035939326023237, guid: d0fd39f1e46ac5041a6447fa0e52ac92, type: 3}
-      propertyPath: _bodyPartModels.Array.data[3]._capsuleHeight
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4948035939326023237, guid: d0fd39f1e46ac5041a6447fa0e52ac92, type: 3}
-      propertyPath: _bodyPartModels.Array.data[3]._capsuleRadius
-      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 7851070487641899155, guid: d0fd39f1e46ac5041a6447fa0e52ac92, type: 3}
       propertyPath: m_Name

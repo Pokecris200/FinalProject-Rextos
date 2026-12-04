@@ -134,7 +134,7 @@ public class PlayerModelSwitcher : MonoBehaviour
 
         GameObject nextModel = check.model;
 
-        // Disable the previous model first: its colliders leave physics immediately.
+        // Disable the previous model first
         if (_currentModel != null)
         {
             _currentModel.SetActive(false);
