@@ -7,6 +7,10 @@ using UnityEngine;
 /// which body parts were collected and which collectibles were already picked up.
 /// Place one in every scene; duplicates destroy themselves, so any scene can be played on its own.
 /// </summary>
+///
+
+[DefaultExecutionOrder(-100)] // Runs before other scripts, so collectibles can query it in Awake.
+[RequireComponent(typeof(PlayerController))]
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
