@@ -138,6 +138,7 @@ MonoBehaviour:
   _speed: 5
   _gravity: 20
   _slideSpeed: 6
+  _rotationSpeed: 720
 --- !u!114 &7297668574240682740
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -320,17 +321,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerModel2
       objectReference: {fileID: 0}
-    - target: {fileID: 6985617026939932223, guid: f843abbf4342cf740b4abcaa94f7aa74, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6985617026939932223, guid: f843abbf4342cf740b4abcaa94f7aa74, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1298606491701305472}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f843abbf4342cf740b4abcaa94f7aa74, type: 3}
 --- !u!4 &1295188626679671017 stripped
 Transform:
@@ -342,27 +336,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6985617026939932223, guid: f843abbf4342cf740b4abcaa94f7aa74, type: 3}
   m_PrefabInstance: {fileID: 4386913280908781096}
   m_PrefabAsset: {fileID: 0}
---- !u!135 &1298606491701305472
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6633969163925596183}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.5
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &4449033512917640785
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -415,10 +388,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerModel4
       objectReference: {fileID: 0}
-    - target: {fileID: 6853086613851562556, guid: 0042614bb3cd9f84fa48e33902adf904, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -445,10 +414,6 @@ PrefabInstance:
     - target: {fileID: 4566664284983860308, guid: 989e148540ab5a443b6cbee4f83a873d, type: 3}
       propertyPath: m_Name
       value: PlayerModel3
-      objectReference: {fileID: 0}
-    - target: {fileID: 4566664284983860308, guid: 989e148540ab5a443b6cbee4f83a873d, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8456171979343107522, guid: 989e148540ab5a443b6cbee4f83a873d, type: 3}
       propertyPath: m_LocalPosition.x

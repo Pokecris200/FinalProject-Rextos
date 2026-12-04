@@ -11,26 +11,26 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
-    // One bool per BodyPartType value, indexed by the enum's integer value.
+    // One bool per BodyPartType value, indexed by the enum's integer value. [head(0), torso(1), arms(2), legs(3)]
     private bool[] _hasBodyPart;
 
     // IDs of every collectible already picked up, so it doesn't reappear in revisited scenes.
     private readonly HashSet<string> _collectedIds = new HashSet<string>();
 
+    [SerializeField] private PlayerController _playerController;
+
     private void Awake()
     {
-        Debug.Log("Intentando iniciar GameManager");
         // Keep only the first instance alive.
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
-            Debug.Log("Fallo. GameManager ya existe");
             return;
         }
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
-        Debug.Log("WOW! GameManager creado con exito! Tenemos orejas, que alegría!");
+        
         // Sized from the enum itself, so no edits are needed if it grows.
         _hasBodyPart = new bool[Enum.GetValues(typeof(BodyPartType)).Length];
 
@@ -54,6 +54,19 @@ public class GameManager : MonoBehaviour
         }
 
         _hasBodyPart[index] = true;
+        switch (partType)
+        {
+            case BodyPartType.Torso:
+                _playerController.GainTorso();
+                break;
+            case BodyPartType.Arms:
+                _playerController.GainArms();
+                break;
+            default:
+                Debug.Log("Body part doesn't provide new ability");
+                break;
+        }
+
         return true;
     }
 
