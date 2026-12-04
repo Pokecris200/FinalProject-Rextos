@@ -10,7 +10,6 @@ using UnityEngine;
 ///
 
 [DefaultExecutionOrder(-100)] // Runs before other scripts, so collectibles can query it in Awake.
-[RequireComponent(typeof(PlayerController))]
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }

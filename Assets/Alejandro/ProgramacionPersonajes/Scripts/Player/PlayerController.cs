@@ -9,7 +9,6 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(PlayerMovement))]
 [RequireComponent(typeof(PlayerDragHandler))]
 [RequireComponent(typeof(PlayerDisguiseHandler))]
-[RequireComponent(typeof(PlayerColorChanger))]
 [RequireComponent(typeof(PlayerRoar))]
 public class PlayerController : MonoBehaviour
 {
@@ -17,7 +16,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private InputActionReference _moveAction;   // Vector2
     [SerializeField] private InputActionReference _dragAction;   // Button (hold to drag)
     [SerializeField] private InputActionReference _disguiseAction;  // Button (hold to change disguise)
-    [SerializeField] private InputActionReference _roarAction;  // Button (hold to change disguise)
+    [SerializeField] private InputActionReference _roarAction;  // Button (hold to roar) - pending change into press
 
     private bool _hasTorso;
     private bool _hasArms;
@@ -33,7 +32,6 @@ public class PlayerController : MonoBehaviour
     private PlayerMovement _movement;
     private PlayerDragHandler _dragHandler;
     private PlayerDisguiseHandler _disguiseHandler;
-    private PlayerColorChanger _colorChanger;
     private PlayerRoar _roar;
 
     private Animator _activeAnimator;
@@ -46,7 +44,6 @@ public class PlayerController : MonoBehaviour
         _movement = GetComponent<PlayerMovement>();
         _dragHandler = GetComponent<PlayerDragHandler>();
         _disguiseHandler = GetComponent<PlayerDisguiseHandler>();
-        _colorChanger = GetComponent<PlayerColorChanger>();
         _roar = GetComponent<PlayerRoar>();
     }
 
@@ -246,6 +243,13 @@ public class PlayerController : MonoBehaviour
     public void GainArms()
     {
         _hasArms = true;
+
+        _dragAction.action.performed += OnDragPerformed;
+        _dragAction.action.canceled += OnDragCanceled;
+
+        _dragAction.action.Enable();
+
+        Debug.Log("Brazos adquiridos: habilidad de arrastre desbloqueada.");
     }
 
 }

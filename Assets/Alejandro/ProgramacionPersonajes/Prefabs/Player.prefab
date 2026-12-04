@@ -51,7 +51,6 @@ GameObject:
   - component: {fileID: 8462244649066246852}
   - component: {fileID: 4011565273938413391}
   - component: {fileID: 4644559363100794361}
-  - component: {fileID: 1666176070772658653}
   - component: {fileID: 3347536931467764517}
   m_Layer: 0
   m_Name: Player
@@ -112,17 +111,16 @@ MonoBehaviour:
     _capsuleHeight: 1.05
   - _partType: 1
     _model: {fileID: 6633969163925596183}
-    _capsuleRadius: 0
-    _capsuleHeight: 0
+    _capsuleRadius: 5
+    _capsuleHeight: 5
   - _partType: 2
     _model: {fileID: 8877717762610702707}
-    _capsuleRadius: 0
-    _capsuleHeight: 0
+    _capsuleRadius: 5
+    _capsuleHeight: 5
   - _partType: 3
     _model: {fileID: 7108133350335366253}
-    _capsuleRadius: 0
-    _capsuleHeight: 0
-  _colorChanger: {fileID: 1666176070772658653}
+    _capsuleRadius: 5
+    _capsuleHeight: 5
 --- !u!114 &424483394502305120
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -198,20 +196,6 @@ MonoBehaviour:
   _roarLayers:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!114 &1666176070772658653
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7851070487641899155}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d6a029d1b271938458efde3a30b9562c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerColorChanger
-  _targetRenderer: {fileID: 0}
-  _cooldownDuration: 1
 --- !u!143 &3347536931467764517
 CharacterController:
   m_ObjectHideFlags: 0

@@ -40,7 +40,7 @@ public class PlayerModelSwitcher : MonoBehaviour
     [Tooltip("One entry per body part (max 5). Each model must be a child of the holder.")]
     [SerializeField] private BodyPartModel[] _bodyPartModels;
 
-    [SerializeField] private PlayerColorChanger _colorChanger;
+    //[SerializeField] private PlayerColorChanger _colorChanger;
 
     private CharacterController _characterController;
     private GameObject _currentModel;
