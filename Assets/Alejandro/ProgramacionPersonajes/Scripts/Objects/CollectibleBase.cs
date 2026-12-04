@@ -55,6 +55,8 @@ public abstract class CollectibleBase : MonoBehaviour, ICollectible
             GameManager.Instance.MarkCollected(_collectibleId);
         }
 
+        AudioManager.Instance?.PlaySFX(SoundId.Collectible);
+
         Destroy(gameObject);
     }
 
