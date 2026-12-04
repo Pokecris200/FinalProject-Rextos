@@ -147,10 +147,10 @@ public class PlayerModelSwitcher : MonoBehaviour
         ApplyCapsule(check);
 
         // The color changer must tint the new model; it re-applies the tint if it is active.
-        if (_colorChanger != null)
-        {
-            _colorChanger.SetTargetRenderer(nextModel.GetComponentInChildren<Renderer>());
-        }
+        //if (_colorChanger != null)
+        //{
+        //    _colorChanger.SetTargetRenderer(nextModel.GetComponentInChildren<Renderer>());
+        //}
     }
 
     /// <summary>Resizes the CharacterController capsule. The pivot is at the feet.</summary>

@@ -19,13 +19,16 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private InputActionReference _disguiseAction;  // Button (hold to change disguise)
     [SerializeField] private InputActionReference _roarAction;  // Button (hold to change disguise)
 
-    private static readonly int SpeedHash = Animator.StringToHash("Speed");
-    private static readonly int WalkHash = Animator.StringToHash("Walk");
-    private static readonly int RugirHash = Animator.StringToHash("Rugir");
-    private static readonly int RoarHash = Animator.StringToHash("Roar");
-    private static readonly int PosarHash = Animator.StringToHash("Posar");
-    private static readonly int PoseHash = Animator.StringToHash("Pose");
-    private static readonly int PushHash = Animator.StringToHash("Push");
+    private bool _hasTorso;
+    private bool _hasArms;
+
+    private static readonly int speedHash = Animator.StringToHash("Speed");
+    private static readonly int walkHash = Animator.StringToHash("Walk");
+    private static readonly int rugirHash = Animator.StringToHash("Rugir");
+    private static readonly int roarHash = Animator.StringToHash("Roar");
+    private static readonly int posarHash = Animator.StringToHash("Posar");
+    private static readonly int poseHash = Animator.StringToHash("Pose");
+    private static readonly int pushHash = Animator.StringToHash("Push");
 
     private PlayerMovement _movement;
     private PlayerDragHandler _dragHandler;
@@ -51,39 +54,56 @@ public class PlayerController : MonoBehaviour
     {
         _moveAction.action.performed += OnMovePerformed;
         _moveAction.action.canceled += OnMoveCanceled;
-        _dragAction.action.performed += OnDragPerformed;
-        _dragAction.action.canceled += OnDragCanceled;
         _disguiseAction.action.performed += OnDisguisePerformed;
         _disguiseAction.action.canceled += OnDisguiseCanceled;
-        _roarAction.action.performed += OnRoarPerformed;
-        _roarAction.action.canceled += OnRoarCanceled;
-
 
         _moveAction.action.Enable();
-        _dragAction.action.Enable();
         _disguiseAction.action.Enable();
-        _roarAction.action.Enable();
-        
+
+        if (_hasTorso)
+        {
+            _roarAction.action.performed += OnRoarPerformed;
+            _roarAction.action.canceled += OnRoarCanceled;
+
+            _roarAction.action.Enable();
+        }
+
+        if (_hasArms)
+        {
+            _dragAction.action.performed += OnDragPerformed;
+            _dragAction.action.canceled += OnDragCanceled;
+
+            _dragAction.action.Enable();
+        }       
+
     }
 
     private void OnDisable()
     {
         _moveAction.action.performed -= OnMovePerformed;
         _moveAction.action.canceled -= OnMoveCanceled;
-        _dragAction.action.performed -= OnDragPerformed;
-        _dragAction.action.canceled -= OnDragCanceled;
         _disguiseAction.action.performed -= OnDisguisePerformed;
         _disguiseAction.action.canceled -= OnDisguiseCanceled;
-        _roarAction.action.performed -= OnRoarPerformed;
-        _roarAction.action.canceled -= OnRoarCanceled;
-
-
 
         _moveAction.action.Disable();
-        _dragAction.action.Disable();
         _disguiseAction.action.Disable();
-        _roarAction.action.Disable();
         
+
+        if (_hasTorso)
+        {
+            _roarAction.action.performed -= OnRoarPerformed;
+            _roarAction.action.canceled -= OnRoarCanceled;
+
+            _roarAction.action.Disable();
+        }
+
+        if (_hasArms)
+        {
+            _dragAction.action.performed -= OnDragPerformed;
+            _dragAction.action.canceled -= OnDragCanceled;
+
+            _dragAction.action.Disable();
+        }
 
     }
 
@@ -103,13 +123,18 @@ public class PlayerController : MonoBehaviour
 
     private void OnDragPerformed(InputAction.CallbackContext context)
     {
-        // Starting a drag counts as a different input for the disguise action
-        _dragHandler.TryStartDrag();
+        if (_hasArms)
+        {
+            _dragHandler.TryStartDrag();
+        }
     }
 
     private void OnDragCanceled(InputAction.CallbackContext context)
     {
-        _dragHandler.StopDrag();
+        if (_hasArms)
+        {
+            _dragHandler.StopDrag();
+        }
     }
 
     private void OnDisguisePerformed(InputAction.CallbackContext context)
@@ -129,17 +154,21 @@ public class PlayerController : MonoBehaviour
 
     private void OnRoarPerformed(InputAction.CallbackContext context)
     {
-        Debug.Log("Roar activated");
-        _movement.SetDirection(Vector2.zero);
-        _roar.TryRoar();
+        if (_hasTorso && !_roar.IsOnCooldown) { 
+            Debug.Log("Roar activated");
+            _movement.SetDirection(Vector2.zero);
+            _roar.TryRoar();
+        }
     }
 
     private void OnRoarCanceled(InputAction.CallbackContext context)
     {
-        _roar.StopRoaring();
-        if (!_disguiseHandler.isDisguiseActive)
-        {
-            _movement.SetDirection(_moveAction.action.ReadValue<Vector2>());
+        if (_hasTorso && _roar.IsRoaring ) { 
+            _roar.StopRoaring();
+            if (!_disguiseHandler.isDisguiseActive)
+            {
+                _movement.SetDirection(_moveAction.action.ReadValue<Vector2>());
+            }
         }
         Debug.Log("Roar Button released");
     }
@@ -179,18 +208,28 @@ public class PlayerController : MonoBehaviour
         bool isMoving = _movement.isMoving && !isDisguised && !isRoaring;
         float speed = isMoving ? _movement.currentSpeed : 0f;
 
-        if (_availableAnimatorParams.Contains(SpeedHash)) _activeAnimator.SetFloat(SpeedHash, speed);
-        if (_availableAnimatorParams.Contains(WalkHash)) _activeAnimator.SetBool(WalkHash, isMoving);
-        if (_availableAnimatorParams.Contains(RugirHash)) _activeAnimator.SetBool(RugirHash, isRoaring);
-        if (_availableAnimatorParams.Contains(RoarHash)) _activeAnimator.SetBool(RoarHash, isRoaring);
-        if (_availableAnimatorParams.Contains(PosarHash)) _activeAnimator.SetBool(PosarHash, isDisguised);
-        if (_availableAnimatorParams.Contains(PoseHash)) _activeAnimator.SetBool(PoseHash, isDisguised);
-        if (_availableAnimatorParams.Contains(PushHash)) _activeAnimator.SetBool(PushHash, isDragging);
+        if (_availableAnimatorParams.Contains(speedHash)) _activeAnimator.SetFloat(speedHash, speed);
+        if (_availableAnimatorParams.Contains(walkHash)) _activeAnimator.SetBool(walkHash, isMoving);
+        if (_availableAnimatorParams.Contains(rugirHash)) _activeAnimator.SetBool(rugirHash, isRoaring);
+        if (_availableAnimatorParams.Contains(roarHash)) _activeAnimator.SetBool(roarHash, isRoaring);
+        if (_availableAnimatorParams.Contains(posarHash)) _activeAnimator.SetBool(posarHash, isDisguised);
+        if (_availableAnimatorParams.Contains(poseHash)) _activeAnimator.SetBool(poseHash, isDisguised);
+        if (_availableAnimatorParams.Contains(pushHash)) _activeAnimator.SetBool(pushHash, isDragging);
     }
 
     public bool IsDisguised()
     {
         return _disguiseHandler.isDisguiseActive;
+    }
+
+    public void GainTorso()
+    {
+        _hasTorso = true;
+    }
+
+    public void GainArms()
+    {
+        _hasArms = true;
     }
 
 }
