@@ -100,4 +100,31 @@ public class GameManager : MonoBehaviour
     {
         _collectedIds.Add(collectibleId);
     }
+
+    /// <summary>
+    /// Registra al jugador de la escena actual y restaura
+    /// las habilidades adquiridas anteriormente.
+    /// </summary>
+    public void RegisterPlayer(PlayerController playerController)
+    {
+        if (playerController == null)
+            return;
+
+        // Actualizar la referencia al jugador de la escena actual.
+        _playerController = playerController;
+
+        // Restaurar la habilidad de rugido.
+        if (HasBodyPart(BodyPartType.Torso))
+        {
+            _playerController.GainTorso();
+        }
+
+        // Restaurar la habilidad de arrastre.
+        if (HasBodyPart(BodyPartType.Arms))
+        {
+            _playerController.GainArms();
+        }
+
+        Debug.Log("Jugador registrado. Progreso restaurado.");
+    }
 }
