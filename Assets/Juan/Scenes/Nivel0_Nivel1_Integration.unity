@@ -346,6 +346,18 @@ PrefabInstance:
     m_TransformParent: {fileID: 1309264590}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 421f678879f60d24e949004615c26d9b, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 421f678879f60d24e949004615c26d9b, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 421f678879f60d24e949004615c26d9b, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 421f678879f60d24e949004615c26d9b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -431,7 +443,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 421f678879f60d24e949004615c26d9b, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2798783711624856110, guid: 421f678879f60d24e949004615c26d9b, type: 3}
       propertyPath: m_Layer
@@ -10893,7 +10905,7 @@ Transform:
   m_GameObject: {fileID: 608245954}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 20.237, y: -3.629, z: -0.32}
+  m_LocalPosition: {x: 20.41, y: -3.629, z: -0.32}
   m_LocalScale: {x: 0.65653, y: 0.34242955, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -14914,8 +14926,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 0
@@ -17910,7 +17922,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 545a3fea0dac1a14f9dfe20b902e0216, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -23123,11 +23135,11 @@ PrefabInstance:
       objectReference: {fileID: 11930489}
     - target: {fileID: 4948035939326023237, guid: d0fd39f1e46ac5041a6447fa0e52ac92, type: 3}
       propertyPath: _bodyPartModels.Array.data[1]._capsuleHeight
-      value: 1.05
+      value: 1.8
       objectReference: {fileID: 0}
     - target: {fileID: 4948035939326023237, guid: d0fd39f1e46ac5041a6447fa0e52ac92, type: 3}
       propertyPath: _bodyPartModels.Array.data[1]._capsuleRadius
-      value: 0.45
+      value: 0.85
       objectReference: {fileID: 0}
     - target: {fileID: 5473854427058762251, guid: d0fd39f1e46ac5041a6447fa0e52ac92, type: 3}
       propertyPath: m_Layer
