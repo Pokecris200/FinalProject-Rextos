@@ -49,6 +49,8 @@ AudioMixerController:
   m_EnableSuspend: 1
   m_UpdateMode: 0
   m_ExposedParameters:
+  - guid: f455f408c97a054439d2264f046945c5
+    name: ValueMaster
   - guid: 5617cd7188ef4bb4a8e161b392b84ef4
     name: ValueMusic
   - guid: 3c8dcd2c112b6e54eb6380b8c83b1d78
