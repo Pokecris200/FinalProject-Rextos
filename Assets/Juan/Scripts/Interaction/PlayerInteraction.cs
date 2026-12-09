@@ -80,6 +80,11 @@ public class PlayerInteraction : MonoBehaviour
         // Mostrar informacion al hacer clic izquierdo.
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
+            if (interactable.Data != null)
+            {
+                AudioManager.Instance?.PlaySFX(SoundId.Voice);
+            }
+
             interactionUI.ShowInformation(interactable.Data);
 
             ClearHighlight();

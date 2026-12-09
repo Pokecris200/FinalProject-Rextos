@@ -40,6 +40,8 @@ public class GameOverManager : MonoBehaviour
 
         isGameOver = true;
 
+        AudioManager.Instance?.PlayGameOver();
+
         if (gameOverPanel != null)
         {
             gameOverPanel.SetActive(true);
@@ -54,6 +56,7 @@ public class GameOverManager : MonoBehaviour
     public void RestartGame()
     {
         Time.timeScale = 1f;
+        AudioManager.Instance?.RestoreMusicVolume();
 
         SceneManager.LoadScene(
             SceneManager.GetActiveScene().name);
