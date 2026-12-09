@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Juan/Scenes/Nivel0_Nivel1_Integration.unity
+    guid: 1a4aebc544b8a26458e354ac470bb7bc
+  - enabled: 1
     path: Assets/Alejandro/ProgramacionPersonajes/Scenes/UI/Main Menu/MainMenuSceneTest.unity
     guid: 5f5cef21d16c93242b58dda3ea9bcf3a
   - enabled: 0
@@ -18,8 +21,11 @@ EditorBuildSettings:
     path: Assets/Cristian/Scenes/BuildSceneSprint1.unity
     guid: 590ebe64d7632014a9419d2390ac73ea
   - enabled: 1
-    path: Assets/Juan/Scenes/Nivel0_Nivel1_Integration.unity
-    guid: 1a4aebc544b8a26458e354ac470bb7bc
+    path: Assets/Ana folder/scenes/Nivel 0Ka-copia.unity
+    guid: 9fc66b7fe145cb54fb3b8963d52fac6d
+  - enabled: 1
+    path: Assets/Ana folder/scenes/Nivel 1 Ka-copia.unity
+    guid: 1490a316b978ded4085773c0f4bb5b12
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
