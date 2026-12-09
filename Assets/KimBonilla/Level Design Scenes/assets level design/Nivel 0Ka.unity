@@ -93,7 +93,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 112000000, guid: e77d1c71540f202489d805c9e45f2ef7, type: 2}
+  m_LightingDataAsset: {fileID: 112000000, guid: 4d3af92038b17e941bd0b7923fab9e57, type: 2}
   m_LightingSettings: {fileID: 4890085278179872738, guid: 5a508c587763a224f86e17cbcb61963c, type: 2}
 --- !u!196 &4
 NavMeshSettings:
@@ -2549,7 +2549,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!81 &416802210
 AudioListener:
   m_ObjectHideFlags: 0

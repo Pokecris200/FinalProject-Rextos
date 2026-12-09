@@ -93,7 +93,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 112000000, guid: 05cba694a10197b48a1574bfc836c102, type: 2}
+  m_LightingDataAsset: {fileID: 112000000, guid: f4a3f6c919b66744fac581fd86ea652c, type: 2}
   m_LightingSettings: {fileID: 4890085278179872738, guid: 788647bfa76bbc24596dd7d20a3e7fc6, type: 2}
 --- !u!196 &4
 NavMeshSettings:
@@ -2222,8 +2222,8 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 0.9701927, b: 0.5330188, a: 1}
-  m_Intensity: 0
-  m_Range: 0.36
+  m_Intensity: 51.44
+  m_Range: 1.1830943
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -2285,7 +2285,7 @@ Transform:
   m_GameObject: {fileID: 201508884}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.0081196, y: -1.5919704, z: 10.842721}
+  m_LocalPosition: {x: -1.0081196, y: -1.5919704, z: 10.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4095,7 +4095,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!81 &330585544
 AudioListener:
   m_ObjectHideFlags: 0
@@ -27647,7 +27647,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1958461283
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31485,7 +31485,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9003508812522608698, guid: ee07a72a8d024384489cb38c670c8ec4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.75
+      value: 0.3
       objectReference: {fileID: 0}
     - target: {fileID: 9003508812522608698, guid: ee07a72a8d024384489cb38c670c8ec4, type: 3}
       propertyPath: m_LocalPosition.z
@@ -31740,7 +31740,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5817677916915971119, guid: 2b8e0a9781754b443aec3a0813440af9, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.3568
+      value: 0.02
       objectReference: {fileID: 0}
     - target: {fileID: 5817677916915971119, guid: 2b8e0a9781754b443aec3a0813440af9, type: 3}
       propertyPath: m_LocalPosition.z
