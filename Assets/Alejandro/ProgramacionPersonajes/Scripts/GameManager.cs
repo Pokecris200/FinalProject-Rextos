@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Persistent singleton that keeps the game progress between scenes:
@@ -33,6 +34,8 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private CanvasManager _canvasManager;
 
+   
+
     private void Awake()
     {
         // Keep only the first instance alive.
@@ -50,6 +53,9 @@ public class GameManager : MonoBehaviour
 
         // Head is the default model, so the player always owns it.
         _hasBodyPart[(int)BodyPartType.Head] = true;
+
+        
+        
     }
 
     /// <summary>Returns true if the given body part was already collected.</summary>
@@ -129,20 +135,23 @@ public class GameManager : MonoBehaviour
         pauseStateChanged?.Invoke(paused);
     }
 
-    public void UIRoarUpdate(float percentRemain)
+    public void UpdateUIRoar(float percentRemain)
     {
         
-        _canvasManager.UIRoarUpdate(percentRemain);
+        _canvasManager.UpdateUIRoar(percentRemain);
     }
 
-    public void UIDisguiseUpdate(float percentRemain)
+    public void UpdateUIDisguise(float percentRemain)
     {
-        Debug.Log($"Disguise-GameManagerReceives:{percentRemain}");
-        _canvasManager.UIDisguiseUpdate(percentRemain);
+        
+        _canvasManager.UpdateUIDisguise(percentRemain);
     }
 
-    public void ReconstructionUpdate(BodyPartType bodyPart)
+    public void UpdateReconstruction(BodyPartType bodyPart)
     {
-        _canvasManager.ReconstructionUpdate(bodyPart);
+        _canvasManager.UpdateReconstruction(bodyPart);
     }
+
+    
+
 }

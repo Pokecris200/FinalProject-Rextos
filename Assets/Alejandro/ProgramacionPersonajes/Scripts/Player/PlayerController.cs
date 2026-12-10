@@ -52,20 +52,20 @@ public class PlayerController : MonoBehaviour
         
         if (_roar.IsOnCooldown)
         {
-            GameManager.Instance.UIRoarUpdate(_roar.cooldownRemaining);
+            GameManager.Instance.UpdateUIRoar(_roar.cooldownRemaining);
         }
         else
         {
-            GameManager.Instance.UIRoarUpdate(0);
+            GameManager.Instance.UpdateUIRoar(0);
         }
         
         if (_disguiseHandler.IsOnCooldown)
         {
-            GameManager.Instance.UIDisguiseUpdate(_disguiseHandler.cooldownRemaining);
+            GameManager.Instance.UpdateUIDisguise(_disguiseHandler.cooldownRemaining);
         }
         else
         {
-            GameManager.Instance.UIDisguiseUpdate(0);
+            GameManager.Instance.UpdateUIDisguise(0);
         }
 
 
