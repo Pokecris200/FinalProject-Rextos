@@ -140,7 +140,7 @@ public class PlayerModelSwitcher : MonoBehaviour
 
         nextModel.SetActive(true);
         _currentModel = nextModel;
-        GameManager.Instance.ReconstructionUpdate(partType);
+        GameManager.Instance.UpdateReconstruction(partType);
 
         //Change CharacterController's collider to match the current model
         ApplyCapsule(check);

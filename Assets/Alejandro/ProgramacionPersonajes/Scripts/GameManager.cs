@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Persistent singleton that keeps the game progress between scenes:
@@ -39,6 +40,8 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private CanvasManager _canvasManager;
 
+   
+
     private void Awake()
     {
         // Keep only the first instance alive.
@@ -56,6 +59,9 @@ public class GameManager : MonoBehaviour
 
         // Head is the default model, so the player always owns it.
         _hasBodyPart[(int)BodyPartType.Head] = true;
+
+        
+        
     }
 
     /// <summary>Returns true if the given body part was already collected.</summary>
@@ -169,27 +175,44 @@ public class GameManager : MonoBehaviour
         Debug.Log("Jugador registrado. Progreso restaurado.");
     }
 
-    public void UIRoarUpdate(float percentRemain)
+    /// <summary>Registra el CanvasManager de la escena actual.</summary>
+    public void RegisterCanvasManager(CanvasManager canvasManager)
     {
-        if (_canvasManager != null)
+        _canvasManager = canvasManager;
+    }
+
+    public void UnregisterCanvasManager(CanvasManager canvasManager)
+    {
+        if (_canvasManager == canvasManager)
         {
-            _canvasManager.UIRoarUpdate(percentRemain);
+            _canvasManager = null;
         }
     }
 
-    public void UIDisguiseUpdate(float percentRemain)
+    public void UpdateUIRoar(float percentRemain)
     {
         if (_canvasManager != null)
         {
-            _canvasManager.UIDisguiseUpdate(percentRemain);
+            _canvasManager.UpdateUIRoar(percentRemain);
         }
     }
 
-    public void ReconstructionUpdate(BodyPartType bodyPart)
+    public void UpdateUIDisguise(float percentRemain)
     {
         if (_canvasManager != null)
         {
-            _canvasManager.ReconstructionUpdate(bodyPart);
+            _canvasManager.UpdateUIDisguise(percentRemain);
         }
     }
+
+    public void UpdateReconstruction(BodyPartType bodyPart)
+    {
+        if (_canvasManager != null)
+        {
+            _canvasManager.UpdateReconstruction(bodyPart);
+        }
+    }
+
+    
+
 }
