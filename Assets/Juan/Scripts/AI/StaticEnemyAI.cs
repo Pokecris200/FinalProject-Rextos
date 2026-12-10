@@ -138,8 +138,9 @@ public class StaticEnemyAI : MonoBehaviour
                 Debug.Log(
                     "Camara: alerta confirmada",
                     this);
-                    // Enviar la alerta al gestor de seguridad
-                    SendSecurityAlert();
+                AudioManager.Instance?.PlaySFX(SoundId.Alert);
+                // Enviar la alerta al gestor de seguridad
+                SendSecurityAlert();
 
                 break;
         }

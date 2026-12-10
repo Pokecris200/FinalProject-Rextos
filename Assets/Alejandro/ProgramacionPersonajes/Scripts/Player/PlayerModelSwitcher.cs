@@ -40,7 +40,7 @@ public class PlayerModelSwitcher : MonoBehaviour
     [Tooltip("One entry per body part (max 5). Each model must be a child of the holder.")]
     [SerializeField] private BodyPartModel[] _bodyPartModels;
 
-    [SerializeField] private PlayerColorChanger _colorChanger;
+    //[SerializeField] private PlayerColorChanger _colorChanger;
 
     private CharacterController _characterController;
     private GameObject _currentModel;
@@ -147,10 +147,10 @@ public class PlayerModelSwitcher : MonoBehaviour
         ApplyCapsule(check);
 
         // The color changer must tint the new model; it re-applies the tint if it is active.
-        if (_colorChanger != null)
-        {
-            _colorChanger.SetTargetRenderer(nextModel.GetComponentInChildren<Renderer>());
-        }
+        //if (_colorChanger != null)
+        //{
+        //    _colorChanger.SetTargetRenderer(nextModel.GetComponentInChildren<Renderer>());
+        //}
     }
 
     /// <summary>Resizes the CharacterController capsule. The pivot is at the feet.</summary>

@@ -46,6 +46,7 @@ public class PlayerRoar : MonoBehaviour
         }
 
         _isRoaring = true;
+        AudioManager.Instance?.PlaySFX(SoundId.Roar);
 
         Collider[] hits = Physics.OverlapSphere(
             transform.position, _detectionRadius, _roarLayers, QueryTriggerInteraction.Ignore);

@@ -55,12 +55,13 @@ public class PlayerDisguiseHandler : MonoBehaviour
     public void Activate()
     {
        
-        if (IsOnCooldown)
+        if (IsOnCooldown || _isDisguiseActive)
         {
             return;
         }
 
         _isDisguiseActive = true;
+        AudioManager.Instance?.PlaySFX(SoundId.Pose);
         Debug.Log("Disguised");
     }
 
