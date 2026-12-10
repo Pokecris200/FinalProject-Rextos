@@ -90,8 +90,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   _moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _dragAction: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  _disguiseAction: {fileID: 7040659881675835329, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  _roarAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _disguiseAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _roarAction: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _pauseAction: {fileID: 126640128541973493, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!114 &5428215245625176685
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -122,7 +123,6 @@ MonoBehaviour:
     _model: {fileID: 4962138591778921742}
     _capsuleRadius: 0
     _capsuleHeight: 0
-  _colorChanger: {fileID: 312028015012847598}
 --- !u!114 &4658138322236227057
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -138,6 +138,7 @@ MonoBehaviour:
   _speed: 16.5
   _gravity: 20
   _slideSpeed: 6
+  _rotationSpeed: 720
 --- !u!114 &2852666897660555688
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -155,6 +156,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   _maxFollowSpeed: 10
+  _moveSoundSpeedThreshold: 0.1
 --- !u!114 &117016031709127938
 MonoBehaviour:
   m_ObjectHideFlags: 0

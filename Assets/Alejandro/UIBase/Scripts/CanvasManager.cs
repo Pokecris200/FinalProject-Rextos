@@ -55,6 +55,7 @@ public class CanvasManager : MonoBehaviour
         _pauseMenu.SetActive(false);
         _gameHUD.SetActive(true);
         Time.timeScale = 1f;
+        GameManager.Instance?.SetPaused(false);
     }
 
     // Reacts to the message sent by the GameManager. The pause input only opens the menu.
@@ -69,6 +70,7 @@ public class CanvasManager : MonoBehaviour
         _gameHUD.SetActive(false);
         _pauseMenu.SetActive(true);
         Time.timeScale = 0f;
+        GameManager.Instance?.SetPaused(true);
     }
 
     public void UIRoarUpdate(float percentRemain)
@@ -84,7 +86,13 @@ public class CanvasManager : MonoBehaviour
 
     public void ReconstructionUpdate(BodyPartType bodyPart)
     {
-        _reconstructionDisplay.ObtainBodyPart(bodyPart);
-
+        if (_reconstructionDisplay != null)
+        {
+            _reconstructionDisplay.ObtainBodyPart(bodyPart);
+        }
+        if (_HUDManager != null)
+        {
+            _HUDManager.ObtainBodyPart(bodyPart);
+        }
     }
 }

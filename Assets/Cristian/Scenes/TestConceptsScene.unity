@@ -980,7 +980,7 @@ PrefabInstance:
     - target: {fileID: 4884922970791857990, guid: d0fd39f1e46ac5041a6447fa0e52ac92, type: 3}
       propertyPath: _roarAction
       value: 
-      objectReference: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+      objectReference: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     - target: {fileID: 5473854427058762251, guid: d0fd39f1e46ac5041a6447fa0e52ac92, type: 3}
       propertyPath: m_Layer
       value: 7
@@ -1128,6 +1128,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
   cameraManager: {fileID: 0}
   interactionUI: {fileID: 711726355}
+  interactAction: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   raycastDistance: 100
   raycastMask:
     serializedVersion: 2

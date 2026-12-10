@@ -12,11 +12,21 @@ public class MenuMain : MonoBehaviour
 
     public void PlayGame()
     {
-        SceneManager.LoadScene(startingScene);
+        AudioManager.Instance?.PlayButtonClick();
+
+        if (NintendoTransition.Instance != null)
+        {
+            NintendoTransition.Instance.ChangeScene(startingScene);
+        }
+        else
+        {
+            SceneManager.LoadScene(startingScene);
+        }
     }
 
     public void ExitGame()
     {
+        AudioManager.Instance?.PlayButtonClick();
 #if UNITY_EDITOR
         EditorApplication.ExitPlaymode();
 #else
@@ -26,6 +36,7 @@ public class MenuMain : MonoBehaviour
 
     public void ReturnToMenu()
     {
+        AudioManager.Instance?.PlayButtonClick();
         credits.SetActive(false);
         settings.SetActive(false);
         controls.SetActive(false);
@@ -34,18 +45,21 @@ public class MenuMain : MonoBehaviour
 
     public void Credits()
     {
+        AudioManager.Instance?.PlayButtonClick();
         menu.SetActive(false);
         credits.SetActive(true);
     }
 
     public void Settings()
     {
+        AudioManager.Instance?.PlayButtonClick();
         menu.SetActive(false);
         settings.SetActive(true);
     }
 
     public void Controls()
     {
+        AudioManager.Instance?.PlayButtonClick();
         menu.SetActive(false);
         controls.SetActive(true);
     }

@@ -219,6 +219,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   _maxFollowSpeed: 10
+  _moveSoundSpeedThreshold: 0.1
 --- !u!114 &8462244649066246852
 MonoBehaviour:
   m_ObjectHideFlags: 0

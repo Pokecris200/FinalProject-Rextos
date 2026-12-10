@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: N0_01_Muevete_Objective
   m_EditorClassIdentifier: Assembly-CSharp::ObjectiveData
   objectiveId: N0_01_Muevete
-  description: "Mu\xE9vete"
+  description: "Mu\xE9vete (WASD o Stick)\nQue no te atrapen (Crtl o Boton Superior)"
