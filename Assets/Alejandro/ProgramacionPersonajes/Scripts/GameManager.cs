@@ -22,7 +22,7 @@ public class GameManager : MonoBehaviour
 
     /// <summary>Raised when a pause is requested. The pause menu canvas listens to it.</summary>
     public event Action pauseRequested;
-
+       
     /// <summary>True while the game is paused. Changed through SetPaused.</summary>
     public bool isPaused { get; private set; }
 
@@ -30,6 +30,8 @@ public class GameManager : MonoBehaviour
     public event Action<bool> pauseStateChanged;
 
     [SerializeField] private PlayerController _playerController;
+
+    [SerializeField] private CanvasManager _canvasManager;
 
     private void Awake()
     {
@@ -125,5 +127,22 @@ public class GameManager : MonoBehaviour
 
         isPaused =paused;
         pauseStateChanged?.Invoke(paused);
+    }
+
+    public void UIRoarUpdate(float percentRemain)
+    {
+        
+        _canvasManager.UIRoarUpdate(percentRemain);
+    }
+
+    public void UIDisguiseUpdate(float percentRemain)
+    {
+        Debug.Log($"Disguise-GameManagerReceives:{percentRemain}");
+        _canvasManager.UIDisguiseUpdate(percentRemain);
+    }
+
+    public void ReconstructionUpdate(BodyPartType bodyPart)
+    {
+        _canvasManager.ReconstructionUpdate(bodyPart);
     }
 }
