@@ -47,6 +47,19 @@ public class PlayerController : MonoBehaviour
         _roar = GetComponent<PlayerRoar>();
     }
 
+    private void Start()
+    {
+        // Registrar este jugador en el GameManager persistente.
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.RegisterPlayer(this);
+        }
+        else
+        {
+            Debug.LogError("No se encontro el GameManager.");
+        }
+    }
+
     private void OnEnable()
     {
         _moveAction.action.performed += OnMovePerformed;
@@ -302,12 +315,20 @@ public class PlayerController : MonoBehaviour
 
     public void GainArms()
     {
+        // Evitar desbloqueos y suscripciones duplicadas.
+        if (_hasArms)
+            return;
+
         _hasArms = true;
 
-        _dragAction.action.performed += OnDragPerformed;
-        _dragAction.action.canceled += OnDragCanceled;
+        // Habilitar la habilidad si el controlador esta activo.
+        if (isActiveAndEnabled)
+        {
+            _dragAction.action.performed += OnDragPerformed;
+            _dragAction.action.canceled += OnDragCanceled;
 
-        _dragAction.action.Enable();
+            _dragAction.action.Enable();
+        }
 
         Debug.Log("Brazos adquiridos: habilidad de arrastre desbloqueada.");
     }
