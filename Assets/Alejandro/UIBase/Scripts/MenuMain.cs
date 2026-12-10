@@ -13,6 +13,7 @@ public class MenuMain : MonoBehaviour
     public void PlayGame()
     {
         AudioManager.Instance?.PlayButtonClick();
+        GameManager.Instance?.ResetProgress();
 
         if (NintendoTransition.Instance != null)
         {

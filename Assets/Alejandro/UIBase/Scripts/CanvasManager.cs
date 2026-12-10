@@ -97,6 +97,7 @@ public class CanvasManager : MonoBehaviour
         AudioManager.Instance?.PlayButtonClick();
         AudioManager.Instance?.RestoreMusicVolume();
         PrepareExit();
+        GameManager.Instance?.ResetProgress();
         LoadSceneWithTransition(_currentScene);
     }
 
@@ -120,6 +121,7 @@ public class CanvasManager : MonoBehaviour
         else
         {
             Debug.LogWarning($"CanvasManager: no hay siguiente escena en Build Settings (indice {nextBuildIndex}). Volviendo al menu principal.");
+            GameManager.Instance?.ResetProgress();
             LoadSceneWithTransition(_mainMenu);
         }
     }
@@ -129,6 +131,7 @@ public class CanvasManager : MonoBehaviour
         AudioManager.Instance?.PlayButtonClick();
         AudioManager.Instance?.RestoreMusicVolume();
         PrepareExit();
+        GameManager.Instance?.ResetProgress();
         LoadSceneWithTransition(_mainMenu);
     }
 

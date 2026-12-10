@@ -131,6 +131,23 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    /// <summary>Resets all collected body parts (keeping only Head) and collectible IDs.</summary>
+    public void ResetProgress()
+    {
+        if (_hasBodyPart == null)
+        {
+            _hasBodyPart = new bool[Enum.GetValues(typeof(BodyPartType)).Length];
+        }
+        else
+        {
+            Array.Clear(_hasBodyPart, 0, _hasBodyPart.Length);
+        }
+
+        _hasBodyPart[(int)BodyPartType.Head] = true;
+        _collectedIds.Clear();
+        SetPaused(false);
+    }
+
     public void RequestPause()
     {
         pauseRequested?.Invoke();

@@ -97,10 +97,11 @@ public class PlayerController : MonoBehaviour
         _moveAction.action.Enable();
         _disguiseAction.action.Enable();
         _pauseAction.action.Enable();
+        _roar.RoarEnded += OnRoarEnded;
 
-        
         if (_hasTorso)
         {
+            _roarAction.action.performed -= OnRoarPerformed;
             _roarAction.action.performed += OnRoarPerformed;
 
             _roarAction.action.Enable();
@@ -134,8 +135,12 @@ public class PlayerController : MonoBehaviour
 
         _moveAction.action.Disable();
         _disguiseAction.action.Disable();
+        _roar.RoarEnded -= OnRoarEnded;
 
-        
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.pauseStateChanged -= OnPauseStateChanged;
+        }
 
         if (_hasTorso)
         {
@@ -254,23 +259,25 @@ public class PlayerController : MonoBehaviour
 
     private void OnRoarPerformed(InputAction.CallbackContext context)
     {
-        if (_hasTorso && !_roar.IsOnCooldown) { 
+        if (_hasTorso && !_roar.IsRoaring && !_roar.IsOnCooldown)
+        {
+            if (_disguiseHandler.isDisguiseActive)
+            {
+                _disguiseHandler.NotifyOtherInput();
+            }
+
             Debug.Log("Roar activated");
             _movement.SetDirection(Vector2.zero);
             _roar.TryRoar();
         }
     }
 
-    private void OnRoarCanceled(InputAction.CallbackContext context)
+    private void OnRoarEnded()
     {
-        if (_hasTorso && _roar.IsRoaring ) { 
-            _roar.StopRoaring();
-            if (!_disguiseHandler.isDisguiseActive)
-            {
-                _movement.SetDirection(_moveAction.action.ReadValue<Vector2>());
-            }
+        if (!isPaused && !_disguiseHandler.isDisguiseActive)
+        {
+            _movement.SetDirection(_moveAction.action.ReadValue<Vector2>());
         }
-        Debug.Log("Roar Button released");
     }
 
     private void LateUpdate()
@@ -334,10 +341,13 @@ public class PlayerController : MonoBehaviour
         // Si está desactivado, OnEnable se encargará de habilitarlo.
         if (isActiveAndEnabled)
         {
+            _roarAction.action.performed -= OnRoarPerformed;
             _roarAction.action.performed += OnRoarPerformed;
-            _roarAction.action.canceled += OnRoarCanceled;
 
-            _roarAction.action.Enable();
+            if (!isPaused)
+            {
+                _roarAction.action.Enable();
+            }
         }
 
         Debug.Log("Torso adquirido: habilidad de rugido desbloqueada.");

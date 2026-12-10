@@ -1598,7 +1598,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 522ec555124647e45b83d920eccb1fe0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuLevel
-  _mainMenu: 0
   _pauseMenu: {fileID: 2439730698012681947}
   _settings: {fileID: 6422608673936062818}
   _controls: {fileID: 6904683257828798225}

@@ -1255,6 +1255,18 @@ PrefabInstance:
       propertyPath: m_AnchorMin.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2168851699320739185, guid: 5439a1c61ed2ac241bef804d5b90055c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 846740784499458575}
+    - target: {fileID: 2168851699320739185, guid: 5439a1c61ed2ac241bef804d5b90055c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CanvasManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2168851699320739185, guid: 5439a1c61ed2ac241bef804d5b90055c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 2588610977606845517, guid: 5439a1c61ed2ac241bef804d5b90055c, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -1370,6 +1382,18 @@ PrefabInstance:
     - target: {fileID: 3517739021207101382, guid: 5439a1c61ed2ac241bef804d5b90055c, type: 3}
       propertyPath: m_Navigation.m_WrapAround
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3517739021207101382, guid: 5439a1c61ed2ac241bef804d5b90055c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 846740784499458575}
+    - target: {fileID: 3517739021207101382, guid: 5439a1c61ed2ac241bef804d5b90055c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CanvasManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3517739021207101382, guid: 5439a1c61ed2ac241bef804d5b90055c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 4462959778707664803, guid: 5439a1c61ed2ac241bef804d5b90055c, type: 3}
       propertyPath: m_Navigation.m_Mode
@@ -1761,7 +1785,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8545141570725201937, guid: f400f2877c3e92948baf5b566f8f4ca7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Restart
+      value: RestartLevel
       objectReference: {fileID: 0}
     - target: {fileID: 8545141570725201937, guid: f400f2877c3e92948baf5b566f8f4ca7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
@@ -1769,7 +1793,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8545141570725201937, guid: f400f2877c3e92948baf5b566f8f4ca7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
+      value: 
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
