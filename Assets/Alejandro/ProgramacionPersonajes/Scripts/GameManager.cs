@@ -29,6 +29,12 @@ public class GameManager : MonoBehaviour
     /// <summary>Raised when the paused state changes. The parameter is the new state.</summary>
     public event Action<bool> pauseStateChanged;
 
+    /// <summary>Raised when a new body part is collected.</summary>
+    public event Action<BodyPartType> bodyPartCollected;
+
+    /// <summary>Raised when a collectible ID is recorded as collected.</summary>
+    public event Action<string> collectibleCollected;
+
     [SerializeField] private PlayerController _playerController;
 
     [SerializeField] private CanvasManager _canvasManager;
@@ -68,19 +74,23 @@ public class GameManager : MonoBehaviour
         }
 
         _hasBodyPart[index] = true;
-        switch (partType)
+        if (_playerController != null)
         {
-            case BodyPartType.Torso:
-                _playerController.GainTorso();
-                break;
-            case BodyPartType.Arms:
-                _playerController.GainArms();
-                break;
-            default:
-                Debug.Log("Body part doesn't provide new ability");
-                break;
+            switch (partType)
+            {
+                case BodyPartType.Torso:
+                    _playerController.GainTorso();
+                    break;
+                case BodyPartType.Arms:
+                    _playerController.GainArms();
+                    break;
+                default:
+                    Debug.Log("Body part doesn't provide new ability");
+                    break;
+            }
         }
 
+        bodyPartCollected?.Invoke(partType);
         return true;
     }
 
@@ -109,7 +119,10 @@ public class GameManager : MonoBehaviour
     /// <summary>Records a collectible as picked up.</summary>
     public void MarkCollected(string collectibleId)
     {
-        _collectedIds.Add(collectibleId);
+        if (_collectedIds.Add(collectibleId))
+        {
+            collectibleCollected?.Invoke(collectibleId);
+        }
     }
 
     public void RequestPause()

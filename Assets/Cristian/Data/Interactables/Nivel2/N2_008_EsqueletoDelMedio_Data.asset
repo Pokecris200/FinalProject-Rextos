@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 892b33ff6d621e547b93b21b7511f0c4, type: 3}
+  m_Name: N2_008_EsqueletoDelMedio_Data
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableData
+  objectName: Esqueleto del medio
+  author: Thomas
+  year: 1984
+  description: "\u201CMonumento al Primer Choque Ferroviario\u201D. \u2014 Esto confirma
+    mi teor\xEDa: cruzarse en las v\xEDas del tren nunca sale bien, ni aunque peses
+    diez toneladas y seas del Jur\xE1sico."
+  previewImage: {fileID: 0}

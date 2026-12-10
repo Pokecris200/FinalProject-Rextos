@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 892b33ff6d621e547b93b21b7511f0c4, type: 3}
+  m_Name: N1_004_Granja_Data
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableData
+  objectName: Granja
+  author: Sra. Jenkins
+  year: 1993
+  description: "\u201CEspacio R\xFAstico: Reflexi\xF3n sobre la vida campestre y
+    el esti\xE9rcol org\xE1nico\u201D. \nUn momento\u2026 \xBFqu\xE9 demonios hace
+    un corral de pueblo en medio de una galer\xEDa minimalista de vanguardia? Se
+    les acab\xF3 el presupuesto para cuadros y trajeron la bodega."
+  previewImage: {fileID: 0}

@@ -16,7 +16,8 @@ public class CanvasManager : MonoBehaviour
     {
         _pauseMenu.SetActive(false);
         _gameHUD.SetActive(true);
-        _interactionCanvas.SetActive(false);
+        // Keep InteractionCanvas active so InteractionUI can toggle InteractionPanel on/off.
+        _interactionCanvas.SetActive(true);
     }
 
     private void OnEnable()
