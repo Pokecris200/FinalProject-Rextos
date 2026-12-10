@@ -1410,11 +1410,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f250ef029cde4404a81836d024e12f30, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NintendoTransition
-  transitionMaterial: {fileID: 0}
-  nextScene: 
-  closeDuration: 1.2
-  openDuration: 1.2
-  blackDuration: 0.2
+  transitionMaterial: {fileID: 2100000, guid: b743e88644ac69b4297cafb335e0981d, type: 2}
+  nextScene: Nivel 1 Ka-copia
+  closeDuration: 0.5
+  openDuration: 1.5
+  blackDuration: 0.1
 --- !u!4 &195599289
 Transform:
   m_ObjectHideFlags: 0
