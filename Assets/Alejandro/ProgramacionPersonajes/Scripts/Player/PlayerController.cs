@@ -60,6 +60,30 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    private void Update()
+    {
+        if (GameManager.Instance == null)
+            return;
+
+        if (_roar.IsOnCooldown)
+        {
+            GameManager.Instance.UIRoarUpdate(_roar.cooldownRemaining);
+        }
+        else
+        {
+            GameManager.Instance.UIRoarUpdate(0);
+        }
+
+        if (_disguiseHandler.IsOnCooldown)
+        {
+            GameManager.Instance.UIDisguiseUpdate(_disguiseHandler.cooldownRemaining);
+        }
+        else
+        {
+            GameManager.Instance.UIDisguiseUpdate(0);
+        }
+    }
+
     private void OnEnable()
     {
         _moveAction.action.performed += OnMovePerformed;
@@ -172,6 +196,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+
     private void OnPauseStateChanged(bool isPaused)
     {
         SetGameplayActionsEnabled(!isPaused);
@@ -209,16 +234,21 @@ public class PlayerController : MonoBehaviour
 
     private void OnDisguisePerformed(InputAction.CallbackContext context)
     {
-        _movement.SetDirection(Vector2.zero);
-        _disguiseHandler.Activate();
+        if (!_disguiseHandler.IsOnCooldown) { 
+            _movement.SetDirection(Vector2.zero);
+            _disguiseHandler.Activate();
+        }
     }
 
     private void OnDisguiseCanceled(InputAction.CallbackContext context)
     {
-        _disguiseHandler.Deactivate();
-        if (!_roar.IsRoaring)
+        if ((!_disguiseHandler.IsOnCooldown) && _disguiseHandler.isDisguiseActive)
         {
-            _movement.SetDirection(_moveAction.action.ReadValue<Vector2>());
+            _disguiseHandler.Deactivate();
+            if (!_roar.IsRoaring)
+            {
+                _movement.SetDirection(_moveAction.action.ReadValue<Vector2>());
+            }
         }
     }
 

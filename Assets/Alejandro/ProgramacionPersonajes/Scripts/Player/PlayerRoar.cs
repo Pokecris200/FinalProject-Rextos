@@ -6,6 +6,10 @@ public class PlayerRoar : MonoBehaviour
     [SerializeField] private float _detectionRadius = 2f;
     [SerializeField] private LayerMask _roarLayers = ~0;
     private float _cooldownTimer;
+    public float cooldownRemaining
+    {
+        get => Mathf.Max(0f,(float)(_cooldownTimer / _cooldownDuration));
+    }
 
     private bool _isRoaring;
 

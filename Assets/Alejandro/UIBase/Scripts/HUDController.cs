@@ -50,7 +50,8 @@ public class HUDController : MonoBehaviour
 
     public void UpdatePoseCooldownDisplay(float currentValue)
     {
-        if(currentValue > _poseCooldown.maxValue)
+        Debug.Log($"Disguise-HUDReceives:{currentValue}");
+        if (currentValue > _poseCooldown.maxValue)
         {
             currentValue = _poseCooldown.maxValue;
         }else if (currentValue < _poseCooldown.minValue)

@@ -70,5 +70,20 @@ public class CanvasManager : MonoBehaviour
         Time.timeScale = 0f;
     }
 
+    public void UIRoarUpdate(float percentRemain)
+    {
+        _HUDManager.UpdateRoarCooldownDisplay(1f - percentRemain);
+    }
 
+    public void UIDisguiseUpdate(float percentRemain)
+    {
+        Debug.Log($"Disguise-CanvasManagerReceives:{percentRemain}");
+        _HUDManager.UpdatePoseCooldownDisplay(1f-percentRemain);
+    }
+
+    public void ReconstructionUpdate(BodyPartType bodyPart)
+    {
+        _reconstructionDisplay.ObtainBodyPart(bodyPart);
+
+    }
 }
