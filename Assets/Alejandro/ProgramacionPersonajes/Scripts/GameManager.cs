@@ -20,6 +20,15 @@ public class GameManager : MonoBehaviour
     // IDs of every collectible already picked up, so it doesn't reappear in revisited scenes.
     private readonly HashSet<string> _collectedIds = new HashSet<string>();
 
+    /// <summary>Raised when a pause is requested. The pause menu canvas listens to it.</summary>
+    public event Action pauseRequested;
+
+    /// <summary>True while the game is paused. Changed through SetPaused.</summary>
+    public bool isPaused { get; private set; }
+
+    /// <summary>Raised when the paused state changes. The parameter is the new state.</summary>
+    public event Action<bool> pauseStateChanged;
+
     [SerializeField] private PlayerController _playerController;
 
     private void Awake()
@@ -99,5 +108,22 @@ public class GameManager : MonoBehaviour
     public void MarkCollected(string collectibleId)
     {
         _collectedIds.Add(collectibleId);
+    }
+
+    public void RequestPause()
+    {
+        pauseRequested?.Invoke();
+    }
+
+    /// <summary>Updates the paused state and notifies listeners (for example, the player's input).</summary>
+    public void SetPaused(bool paused)
+    {
+        if (isPaused == paused)
+        {
+            return;
+        }
+
+        isPaused =paused;
+        pauseStateChanged?.Invoke(paused);
     }
 }

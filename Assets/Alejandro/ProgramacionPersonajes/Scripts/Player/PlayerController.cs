@@ -17,9 +17,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private InputActionReference _dragAction;   // Button (hold to drag)
     [SerializeField] private InputActionReference _disguiseAction;  // Button (hold to change disguise)
     [SerializeField] private InputActionReference _roarAction;  // Button (hold to roar) - pending change into press
-
-    private bool _hasTorso;
-    private bool _hasArms;
+    [SerializeField] private InputActionReference _pauseAction; //Button (press to open pause menu)
+    private bool _hasTorso, _hasArms;
+    private bool isPaused;
 
     private static readonly int speedHash = Animator.StringToHash("Speed");
     private static readonly int walkHash = Animator.StringToHash("Walk");
@@ -54,13 +54,17 @@ public class PlayerController : MonoBehaviour
         _disguiseAction.action.performed += OnDisguisePerformed;
         _disguiseAction.action.canceled += OnDisguiseCanceled;
 
+        _pauseAction.action.performed += OnPausePerformed;
+
+
         _moveAction.action.Enable();
         _disguiseAction.action.Enable();
+        _pauseAction.action.Enable();
 
+        
         if (_hasTorso)
         {
             _roarAction.action.performed += OnRoarPerformed;
-            _roarAction.action.canceled += OnRoarCanceled;
 
             _roarAction.action.Enable();
         }
@@ -71,7 +75,14 @@ public class PlayerController : MonoBehaviour
             _dragAction.action.canceled += OnDragCanceled;
 
             _dragAction.action.Enable();
-        }       
+        }
+        isPaused = false;
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.pauseStateChanged += OnPauseStateChanged;
+            isPaused = GameManager.Instance.isPaused;
+        }
+        SetGameplayActionsEnabled(!isPaused);
 
     }
 
@@ -82,14 +93,16 @@ public class PlayerController : MonoBehaviour
         _disguiseAction.action.performed -= OnDisguisePerformed;
         _disguiseAction.action.canceled -= OnDisguiseCanceled;
 
+        _pauseAction.action.performed -= OnPausePerformed;
+
         _moveAction.action.Disable();
         _disguiseAction.action.Disable();
+
         
 
         if (_hasTorso)
         {
             _roarAction.action.performed -= OnRoarPerformed;
-            _roarAction.action.canceled -= OnRoarCanceled;
 
             _roarAction.action.Disable();
         }
@@ -102,6 +115,53 @@ public class PlayerController : MonoBehaviour
             _dragAction.action.Disable();
         }
 
+        SetGameplayActionsEnabled(false);
+        _pauseAction.action.Disable();
+
+    }
+
+    /// <summary>
+    /// Enables or disables move, drag and color. Disabling an action that is being held
+    /// cancels it, which runs the matching "canceled" handler (stop moving, release, restore color).
+    /// </summary>
+    private void SetGameplayActionsEnabled(bool isEnabled)
+    {
+        if (isEnabled)
+        {
+            _moveAction.action.Enable();
+            _disguiseAction.action.Enable();
+
+            if (_hasTorso)
+            {
+                _roarAction.action.Enable();
+            }
+
+            if (_hasArms)
+            {
+                _dragAction.action.Enable();
+            }
+
+        }
+        else
+        {
+            _moveAction.action.Disable();
+            _disguiseAction.action.Disable();
+            
+            if (_hasTorso)
+            {
+                _roarAction.action.Disable();
+            }
+
+            if (_hasArms)
+            {
+                _dragAction.action.Disable();
+            }
+        }
+    }
+
+    private void OnPauseStateChanged(bool isPaused)
+    {
+        SetGameplayActionsEnabled(!isPaused);
     }
 
     private void OnMovePerformed(InputAction.CallbackContext context)
@@ -252,4 +312,12 @@ public class PlayerController : MonoBehaviour
         Debug.Log("Brazos adquiridos: habilidad de arrastre desbloqueada.");
     }
 
+    private void OnPausePerformed(InputAction.CallbackContext context)
+    {
+        // The manager sends the message; the pause menu decides what to show.
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.RequestPause();
+        }
+    }
 }

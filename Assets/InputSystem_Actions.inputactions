@@ -88,7 +88,7 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "OpenUi",
+                    "name": "Pause",
                     "type": "Button",
                     "id": "e93c65a3-b21e-4b28-b364-867a824acdc0",
                     "expectedControlType": "",
@@ -490,7 +490,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
-                    "action": "OpenUi",
+                    "action": "Pause",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -501,7 +501,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",
-                    "action": "OpenUi",
+                    "action": "Pause",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

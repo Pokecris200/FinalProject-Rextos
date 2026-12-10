@@ -233,8 +233,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: Menu, Assembly-CSharp
-        m_MethodName: CloseMenuGame
+        m_TargetAssemblyTypeName: CanvasManager, Assembly-CSharp
+        m_MethodName: Resume
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -623,7 +623,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1740852658729214809
 RectTransform:
   m_ObjectHideFlags: 0
@@ -979,9 +979,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: Menu, Assembly-CSharp
-        m_MethodName: CloseMenuGame
+      - m_Target: {fileID: 485415636026368314}
+        m_TargetAssemblyTypeName: MenuLevel, Assembly-CSharp
+        m_MethodName: RestartLevel
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1492,6 +1492,7 @@ GameObject:
   - component: {fileID: 3118269628328656306}
   - component: {fileID: 852031111582102362}
   - component: {fileID: 485415636026368314}
+  - component: {fileID: 4597384737196529720}
   m_Layer: 5
   m_Name: PauseMenu
   m_TagString: Untagged
@@ -1597,10 +1598,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 522ec555124647e45b83d920eccb1fe0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuLevel
-  mainMenu: 0
-  pauseMenu: {fileID: 2439730698012681947}
-  settings: {fileID: 6422608673936062818}
-  controls: {fileID: 6904683257828798225}
+  _mainMenu: 0
+  _pauseMenu: {fileID: 2439730698012681947}
+  _settings: {fileID: 6422608673936062818}
+  _controls: {fileID: 6904683257828798225}
+--- !u!114 &4597384737196529720
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4690671880432132729}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9d303a2b754aff4ba22df810064607a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChangeReconstruction
+  _reconstructionStates:
+  - {fileID: 2588610977606845517}
+  - {fileID: 5304104464003786334}
+  - {fileID: 465680716110176267}
+  - {fileID: 4886205798412799299}
+  _currentBodyPart: 1
 --- !u!1 &4807304286526267971
 GameObject:
   m_ObjectHideFlags: 0
@@ -2118,7 +2137,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1153205094038669192
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2297,8 +2316,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: Menu, Assembly-CSharp
+      - m_Target: {fileID: 485415636026368314}
+        m_TargetAssemblyTypeName: MenuLevel, Assembly-CSharp
         m_MethodName: Settings
         m_Mode: 1
         m_Arguments:
@@ -2453,13 +2472,12 @@ RectTransform:
   m_Children:
   - {fileID: 6141779627374627323}
   - {fileID: 6436624376657201139}
-  - {fileID: 3642626921553503896}
   m_Father: {fileID: 3304782071673516455}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 1920, y: 1080}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3188612063992910596
 CanvasRenderer:
@@ -2860,14 +2878,14 @@ RectTransform:
   m_GameObject: {fileID: 6766913766169809168}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.32999998, y: 0.32999998, z: 0.32999998}
+  m_LocalScale: {x: 0.8249999, y: 0.8249999, z: 0.8249999}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 2279649708646419334}
+  m_Father: {fileID: 6141779627374627323}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 301.1, y: -209.8}
+  m_AnchorMin: {x: 1, y: 0}
+  m_AnchorMax: {x: 1, y: 0}
+  m_AnchoredPosition: {x: -271.25018, y: 114.00006}
   m_SizeDelta: {x: 281, y: 289}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2795407640002135464
@@ -3300,7 +3318,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
   m_ConstrainProportionsScale: 1
-  m_Children: []
+  m_Children:
+  - {fileID: 3642626921553503896}
   m_Father: {fileID: 2279649708646419334}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -3506,9 +3525,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: Menu, Assembly-CSharp
-        m_MethodName: PlayGame
+      - m_Target: {fileID: 485415636026368314}
+        m_TargetAssemblyTypeName: MenuLevel, Assembly-CSharp
+        m_MethodName: ReturnMainMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3714,9 +3733,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: Menu, Assembly-CSharp
-        m_MethodName: CloseMenuGame
+      - m_Target: {fileID: 485415636026368314}
+        m_TargetAssemblyTypeName: MenuLevel, Assembly-CSharp
+        m_MethodName: Controls
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
