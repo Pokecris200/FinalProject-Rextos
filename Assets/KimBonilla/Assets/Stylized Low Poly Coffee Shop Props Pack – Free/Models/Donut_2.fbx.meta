@@ -1,5 +1,12 @@
 fileFormatVersion: 2
 guid: 076e8b89905b2cf47a4115ac44936369
+AssetOrigin:
+  serializedVersion: 1
+  productId: 368786
+  packageName: "Stylized Low Poly Coffee Shop Props Pack \u2013 Free"
+  packageVersion: 1.0
+  assetPath: "Assets/Stylized Low Poly Coffee Shop Props Pack \u2013 Free/Models/Donut_2.fbx"
+  uploadId: 885420
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
@@ -51,7 +58,7 @@ ModelImporter:
     nodeNameCollisionStrategy: 1
     fileIdsGeneration: 2
     swapUVChannels: 0
-    generateSecondaryUV: 0
+    generateSecondaryUV: 1
     useFileUnits: 1
     keepQuads: 0
     weldVertices: 1
@@ -113,10 +120,3 @@ ModelImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 368786
-  packageName: "Stylized Low Poly Coffee Shop Props Pack \u2013 Free"
-  packageVersion: 1.0
-  assetPath: "Assets/Stylized Low Poly Coffee Shop Props Pack \u2013 Free/Models/Donut_2.fbx"
-  uploadId: 885420
