@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 892b33ff6d621e547b93b21b7511f0c4, type: 3}
+  m_Name: N2_007_LejanoOeste_Data
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableData
+  objectName: Lejano oeste
+  author: Clint Easwood
+  year: 1999
+  description: "\u201CEl Salvaje Oeste: Tierra sin ley\u201D. \nEste pueblo es demasiado
+    peque\xF1o para los dos... sobre todo porque no tengo pulgares para desenfundar
+    un rev\xF3lver ni sombrero que me quede en este cr\xE1neo."
+  previewImage: {fileID: 0}

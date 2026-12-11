@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 892b33ff6d621e547b93b21b7511f0c4, type: 3}
+  m_Name: N1_006_PinturaCortaAzulRojo_Data
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableData
+  objectName: Pintura corta Azul-Rojo
+  author: Desconocido
+  year: 1997
+  description: "\u201CManifiesto Crom\xE1tico: Dos tri\xE1ngulos colisionando en
+    el vac\xEDo\u201D. \u2014 Parece que el pintor tropez\xF3 con la paleta de colores
+    y decidi\xF3 cobrar entrada para disimular la verg\xFCenza."
+  previewImage: {fileID: 0}
