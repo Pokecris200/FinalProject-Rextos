@@ -2,8 +2,6 @@ using UnityEngine;
 
 public class PlayerDisguiseHandler : MonoBehaviour
 {
-    //Pending: animator use.
-    //[SerializeField] private Animator _targetAnimator;
     [SerializeField] private float _cooldownDuration = 1f;
 
     private bool _isDisguiseActive;
@@ -14,22 +12,14 @@ public class PlayerDisguiseHandler : MonoBehaviour
         get => _isDisguiseActive;
     }
 
+    public float cooldownRemaining
+    {
+        get => Mathf.Max(0f, (float)(_cooldownTimer / _cooldownDuration));
+    }
+
     /// <summary>True as long as the cooldown time has not passed.</summary>
     public bool IsOnCooldown { get; private set; }
 
-    //Commented while animator starts being implemented
-    private void Awake()
-    {
-        //if (_targetAnimator == null)
-        //{
-        //    _targetAnimator = GetComponentInChildren<Animator>();
-        //}
-        //else
-        //{
-        //    Debug.LogError("No Animator asigned.");
-        //}    
-        
-    }
 
     private void OnValidate()
     {

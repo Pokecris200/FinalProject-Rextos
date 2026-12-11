@@ -61,7 +61,7 @@ public class PlayerMovement : MonoBehaviour
         _rotationSpeed = Mathf.Max(0f, _rotationSpeed);
     }
 
-    //Sets the movement direction. X will be mapped to world X, Y will be mapped to world Z
+    //Sets the movement direction. 
     public void SetDirection(Vector2 direction)
     {
         _direction = Vector2.ClampMagnitude(direction, 1f);
@@ -117,16 +117,20 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    //Calculates the orientation for movement calculations, based on camera perspective
     private Vector3 GetHorizontalMoveDirection()
     {
+        //Identifies current camera. Defaults to Camera.main if there is no CameraManager or it loses track of the current camera.
         Camera activeCamera = (_cameraManager != null && _cameraManager.CurrentCamera != null)
             ? _cameraManager.CurrentCamera
             : Camera.main;
 
+        //Returns the current movement orientations if no camera is found as active camera
         if (activeCamera == null)
         {
             return new Vector3(_direction.x, 0f, _direction.y);
         }
+
 
         Vector3 forward = activeCamera.transform.forward;
         forward.y = 0f;

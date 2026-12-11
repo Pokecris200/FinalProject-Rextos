@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 892b33ff6d621e547b93b21b7511f0c4, type: 3}
+  m_Name: N2_009_Cohete_Data
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableData
+  objectName: Cohete
+  author: Buzz Ligthyear
+  year: 2000
+  description: "\u201CM\xF3dulo Espacial: La cumbre de los viajes fuera de la atm\xF3sfera
+    terrestre\u201D. \nSi tan solo hubi\xE9ramos tenido uno de estos hace 65 millones
+    de a\xF1os, habr\xEDamos interceptado esa roca a patadas en \xF3rbita. L\xE1stima
+    que nos faltaron pulgares e ingenieros."
+  previewImage: {fileID: 0}

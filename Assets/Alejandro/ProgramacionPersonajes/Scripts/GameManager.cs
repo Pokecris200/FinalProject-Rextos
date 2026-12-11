@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Persistent singleton that keeps the game progress between scenes:
@@ -20,7 +21,26 @@ public class GameManager : MonoBehaviour
     // IDs of every collectible already picked up, so it doesn't reappear in revisited scenes.
     private readonly HashSet<string> _collectedIds = new HashSet<string>();
 
+    /// <summary>Raised when a pause is requested. The pause menu canvas listens to it.</summary>
+    public event Action pauseRequested;
+       
+    /// <summary>True while the game is paused. Changed through SetPaused.</summary>
+    public bool isPaused { get; private set; }
+
+    /// <summary>Raised when the paused state changes. The parameter is the new state.</summary>
+    public event Action<bool> pauseStateChanged;
+
+    /// <summary>Raised when a new body part is collected.</summary>
+    public event Action<BodyPartType> bodyPartCollected;
+
+    /// <summary>Raised when a collectible ID is recorded as collected.</summary>
+    public event Action<string> collectibleCollected;
+
     [SerializeField] private PlayerController _playerController;
+
+    [SerializeField] private CanvasManager _canvasManager;
+
+   
 
     private void Awake()
     {
@@ -39,6 +59,9 @@ public class GameManager : MonoBehaviour
 
         // Head is the default model, so the player always owns it.
         _hasBodyPart[(int)BodyPartType.Head] = true;
+
+        
+        
     }
 
     /// <summary>Returns true if the given body part was already collected.</summary>
@@ -57,19 +80,23 @@ public class GameManager : MonoBehaviour
         }
 
         _hasBodyPart[index] = true;
-        switch (partType)
+        if (_playerController != null)
         {
-            case BodyPartType.Torso:
-                _playerController.GainTorso();
-                break;
-            case BodyPartType.Arms:
-                _playerController.GainArms();
-                break;
-            default:
-                Debug.Log("Body part doesn't provide new ability");
-                break;
+            switch (partType)
+            {
+                case BodyPartType.Torso:
+                    _playerController.GainTorso();
+                    break;
+                case BodyPartType.Arms:
+                    _playerController.GainArms();
+                    break;
+                default:
+                    Debug.Log("Body part doesn't provide new ability");
+                    break;
+            }
         }
 
+        bodyPartCollected?.Invoke(partType);
         return true;
     }
 
@@ -98,7 +125,44 @@ public class GameManager : MonoBehaviour
     /// <summary>Records a collectible as picked up.</summary>
     public void MarkCollected(string collectibleId)
     {
-        _collectedIds.Add(collectibleId);
+        if (_collectedIds.Add(collectibleId))
+        {
+            collectibleCollected?.Invoke(collectibleId);
+        }
+    }
+
+    /// <summary>Resets all collected body parts (keeping only Head) and collectible IDs.</summary>
+    public void ResetProgress()
+    {
+        if (_hasBodyPart == null)
+        {
+            _hasBodyPart = new bool[Enum.GetValues(typeof(BodyPartType)).Length];
+        }
+        else
+        {
+            Array.Clear(_hasBodyPart, 0, _hasBodyPart.Length);
+        }
+
+        _hasBodyPart[(int)BodyPartType.Head] = true;
+        _collectedIds.Clear();
+        SetPaused(false);
+    }
+
+    public void RequestPause()
+    {
+        pauseRequested?.Invoke();
+    }
+
+    /// <summary>Updates the paused state and notifies listeners (for example, the player's input).</summary>
+    public void SetPaused(bool paused)
+    {
+        if (isPaused == paused)
+        {
+            return;
+        }
+
+        isPaused = paused;
+        pauseStateChanged?.Invoke(paused);
     }
 
     /// <summary>
@@ -127,4 +191,45 @@ public class GameManager : MonoBehaviour
 
         Debug.Log("Jugador registrado. Progreso restaurado.");
     }
+
+    /// <summary>Registra el CanvasManager de la escena actual.</summary>
+    public void RegisterCanvasManager(CanvasManager canvasManager)
+    {
+        _canvasManager = canvasManager;
+    }
+
+    public void UnregisterCanvasManager(CanvasManager canvasManager)
+    {
+        if (_canvasManager == canvasManager)
+        {
+            _canvasManager = null;
+        }
+    }
+
+    public void UpdateUIRoar(float percentRemain)
+    {
+        if (_canvasManager != null)
+        {
+            _canvasManager.UpdateUIRoar(percentRemain);
+        }
+    }
+
+    public void UpdateUIDisguise(float percentRemain)
+    {
+        if (_canvasManager != null)
+        {
+            _canvasManager.UpdateUIDisguise(percentRemain);
+        }
+    }
+
+    public void UpdateReconstruction(BodyPartType bodyPart)
+    {
+        if (_canvasManager != null)
+        {
+            _canvasManager.UpdateReconstruction(bodyPart);
+        }
+    }
+
+    
+
 }
