@@ -7,6 +7,7 @@ public class GameOverManager : MonoBehaviour
 
     [Header("Interfaz")]
     [SerializeField] private GameObject gameOverPanel;
+    [SerializeField] private CanvasManager canvasManager;
 
     [Header("Estado de partida - Debug")]
     [SerializeField] private bool isGameOver;
@@ -30,6 +31,11 @@ public class GameOverManager : MonoBehaviour
         {
             gameOverPanel.SetActive(false);
         }
+
+        if (canvasManager == null)
+        {
+            canvasManager = FindFirstObjectByType<CanvasManager>(FindObjectsInactive.Include);
+        }
     }
 
     // Finalizar la partida
@@ -40,20 +46,43 @@ public class GameOverManager : MonoBehaviour
 
         isGameOver = true;
 
-        if (gameOverPanel != null)
+        AudioManager.Instance?.PlayGameOver();
+
+        if (canvasManager == null)
         {
-            gameOverPanel.SetActive(true);
+            canvasManager = FindFirstObjectByType<CanvasManager>(FindObjectsInactive.Include);
+        }
+
+        if (canvasManager != null)
+        {
+            canvasManager.FinishGameOver();
+        }
+        else
+        {
+            if (gameOverPanel != null)
+            {
+                gameOverPanel.SetActive(true);
+            }
+
+            Time.timeScale = 0f;
+            GameManager.Instance?.SetPaused(true);
         }
 
         Debug.Log("GAME OVER - Jugador atrapado");
-
-        Time.timeScale = 0f;
     }
 
     // Reiniciar la partida actual
     public void RestartGame()
     {
+        if (canvasManager != null)
+        {
+            canvasManager.RestartLevel();
+            return;
+        }
+
         Time.timeScale = 1f;
+        GameManager.Instance?.ResetProgress();
+        AudioManager.Instance?.RestoreMusicVolume();
 
         SceneManager.LoadScene(
             SceneManager.GetActiveScene().name);

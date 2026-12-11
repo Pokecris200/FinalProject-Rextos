@@ -11,6 +11,10 @@ public class PlayerInteraction : MonoBehaviour
 
     [SerializeField] private InteractionUI interactionUI;
 
+    [Header("Input")]
+    [Tooltip("Accion para interactuar (por defecto E en teclado / A-Cruz en mando).")]
+    [SerializeField] private InputActionReference interactAction;
+
     [Header("Configuracion del Raycast")]
     [SerializeField, Min(1f)] private float raycastDistance = 100f;
     [SerializeField] private LayerMask raycastMask = ~0;
@@ -27,73 +31,111 @@ public class PlayerInteraction : MonoBehaviour
             interactionUI = FindFirstObjectByType<InteractionUI>();
     }
 
+    private void OnEnable()
+    {
+        if (interactAction != null && interactAction.action != null)
+        {
+            interactAction.action.Enable();
+        }
+    }
+
     private void Update()
     {
-        Camera activeCamera = cameraManager != null
-        ? cameraManager.CurrentCamera
-        : Camera.main;
-
-    // Actualizar la camara cuando ocurre una transicion.
-    if (interactionCamera != activeCamera)
-    {
-        ClearHighlight();
-        interactionCamera = activeCamera;
-    }
-        // Validar las referencias necesarias.
-        if (Mouse.current == null ||
-            interactionCamera == null ||
-            interactionUI == null)
+        if (GameManager.Instance != null && GameManager.Instance.isPaused)
         {
             ClearHighlight();
             return;
         }
 
-        // No resaltar objetos mientras el panel este abierto.
+        Camera activeCamera = cameraManager != null
+            ? cameraManager.CurrentCamera
+            : Camera.main;
+
+        // Actualizar la camara cuando ocurre una transicion.
+        if (interactionCamera != activeCamera)
+        {
+            ClearHighlight();
+            interactionCamera = activeCamera;
+        }
+
+        if (interactionUI == null)
+        {
+            ClearHighlight();
+            return;
+        }
+
+        bool interactButtonPressed = WasInteractButtonPressedThisFrame();
+
+        // Si el panel ya esta abierto, permitir cerrarlo con el mismo boton de interactuar (E / A-Cruz).
         if (interactionUI.IsOpen)
         {
             ClearHighlight();
+
+            if (interactButtonPressed)
+            {
+                interactionUI.ClosePanel();
+            }
+
             return;
         }
 
-        // Evitar interacciones a traves de la interfaz.
-        if (EventSystem.current != null &&
-            EventSystem.current.IsPointerOverGameObject())
-        {
-            ClearHighlight();
-            return;
-        }
+        bool pointerOverUI = EventSystem.current != null &&
+            EventSystem.current.IsPointerOverGameObject();
 
-        // Detectar el objeto debajo del cursor.
-        EnvironmentInteractable interactable =
-            GetHoveredInteractable();
+        // 1) Priorizar el objeto bajo el cursor si existe (para soporte con mouse).
+        EnvironmentInteractable hoveredInteractable = (!pointerOverUI && Mouse.current != null && interactionCamera != null)
+            ? GetHoveredInteractable()
+            : null;
 
-        // Si no existe un objeto valido, eliminar el contorno.
-        if (interactable == null)
+        // 2) Si no hay objeto bajo el cursor, detectar el interactuable mas cercano en rango (para E / mando).
+        EnvironmentInteractable targetInteractable = hoveredInteractable != null
+            ? hoveredInteractable
+            : GetClosestInteractableInRange();
+
+        if (targetInteractable == null)
         {
             ClearHighlight();
             return;
         }
 
         // Actualizar el contorno del objeto seleccionado.
-        UpdateHighlight(interactable);
+        UpdateHighlight(targetInteractable);
 
-        // Mostrar informacion al hacer clic izquierdo.
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        bool mouseClickedOnHovered = hoveredInteractable != null
+            && Mouse.current != null
+            && Mouse.current.leftButton.wasPressedThisFrame;
+
+        // Mostrar informacion al presionar E / A (Cruz) o hacer clic izquierdo sobre el objeto.
+        if (interactButtonPressed || mouseClickedOnHovered)
         {
-            interactionUI.ShowInformation(interactable.Data);
+            if (targetInteractable.Data != null)
+            {
+                AudioManager.Instance?.PlaySFX(SoundId.Voice);
+            }
+
+            interactionUI.ShowInformation(targetInteractable.Data);
 
             ClearHighlight();
         }
     }
 
-    // Detectar objetos interactivos mediante un Raycast.
+    private bool WasInteractButtonPressedThisFrame()
+    {
+        if (interactAction != null && interactAction.action != null && interactAction.action.WasPressedThisFrame())
+        {
+            return true;
+        }
+
+        bool keyboardE = Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
+        bool gamepadSouth = Gamepad.current != null && Gamepad.current.buttonSouth.wasPressedThisFrame;
+        return keyboardE || gamepadSouth;
+    }
+
+    // Detectar objetos interactivos mediante un Raycast desde el mouse.
     private EnvironmentInteractable GetHoveredInteractable()
     {
-        Vector2 mousePosition =
-            Mouse.current.position.ReadValue();
-
-        Ray ray =
-            interactionCamera.ScreenPointToRay(mousePosition);
+        Vector2 mousePosition = Mouse.current.position.ReadValue();
+        Ray ray = interactionCamera.ScreenPointToRay(mousePosition);
 
         if (!Physics.Raycast(
             ray,
@@ -118,7 +160,35 @@ public class PlayerInteraction : MonoBehaviour
         return interactable;
     }
 
-    // Activar el contorno del objeto debajo del cursor.
+    // Buscar el objeto interactivo mas cercano dentro de su distancia de interaccion.
+    private EnvironmentInteractable GetClosestInteractableInRange()
+    {
+        EnvironmentInteractable[] allInteractables =
+            FindObjectsByType<EnvironmentInteractable>(FindObjectsSortMode.None);
+
+        EnvironmentInteractable closest = null;
+        float closestSqrDistance = float.MaxValue;
+        Vector2 playerXZ = new Vector2(transform.position.x, transform.position.z);
+
+        foreach (EnvironmentInteractable interactable in allInteractables)
+        {
+            if (interactable == null || !interactable.CanInteract(transform.position))
+                continue;
+
+            Vector2 objXZ = new Vector2(interactable.transform.position.x, interactable.transform.position.z);
+            float sqrDist = (objXZ - playerXZ).sqrMagnitude;
+
+            if (sqrDist < closestSqrDistance)
+            {
+                closestSqrDistance = sqrDist;
+                closest = interactable;
+            }
+        }
+
+        return closest;
+    }
+
+    // Activar el contorno del objeto seleccionado.
     private void UpdateHighlight(EnvironmentInteractable interactable)
     {
         InteractableOutline newOutline =

@@ -30,6 +30,12 @@ public class GameManager : MonoBehaviour
     /// <summary>Raised when the paused state changes. The parameter is the new state.</summary>
     public event Action<bool> pauseStateChanged;
 
+    /// <summary>Raised when a new body part is collected.</summary>
+    public event Action<BodyPartType> bodyPartCollected;
+
+    /// <summary>Raised when a collectible ID is recorded as collected.</summary>
+    public event Action<string> collectibleCollected;
+
     [SerializeField] private PlayerController _playerController;
 
     [SerializeField] private CanvasManager _canvasManager;
@@ -74,19 +80,23 @@ public class GameManager : MonoBehaviour
         }
 
         _hasBodyPart[index] = true;
-        switch (partType)
+        if (_playerController != null)
         {
-            case BodyPartType.Torso:
-                _playerController.GainTorso();
-                break;
-            case BodyPartType.Arms:
-                _playerController.GainArms();
-                break;
-            default:
-                Debug.Log("Body part doesn't provide new ability");
-                break;
+            switch (partType)
+            {
+                case BodyPartType.Torso:
+                    _playerController.GainTorso();
+                    break;
+                case BodyPartType.Arms:
+                    _playerController.GainArms();
+                    break;
+                default:
+                    Debug.Log("Body part doesn't provide new ability");
+                    break;
+            }
         }
 
+        bodyPartCollected?.Invoke(partType);
         return true;
     }
 
@@ -115,7 +125,27 @@ public class GameManager : MonoBehaviour
     /// <summary>Records a collectible as picked up.</summary>
     public void MarkCollected(string collectibleId)
     {
-        _collectedIds.Add(collectibleId);
+        if (_collectedIds.Add(collectibleId))
+        {
+            collectibleCollected?.Invoke(collectibleId);
+        }
+    }
+
+    /// <summary>Resets all collected body parts (keeping only Head) and collectible IDs.</summary>
+    public void ResetProgress()
+    {
+        if (_hasBodyPart == null)
+        {
+            _hasBodyPart = new bool[Enum.GetValues(typeof(BodyPartType)).Length];
+        }
+        else
+        {
+            Array.Clear(_hasBodyPart, 0, _hasBodyPart.Length);
+        }
+
+        _hasBodyPart[(int)BodyPartType.Head] = true;
+        _collectedIds.Clear();
+        SetPaused(false);
     }
 
     public void RequestPause()
@@ -131,25 +161,73 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        isPaused =paused;
+        isPaused = paused;
         pauseStateChanged?.Invoke(paused);
+    }
+
+    /// <summary>
+    /// Registra al jugador de la escena actual y restaura
+    /// las habilidades adquiridas anteriormente.
+    /// </summary>
+    public void RegisterPlayer(PlayerController playerController)
+    {
+        if (playerController == null)
+            return;
+
+        // Actualizar la referencia al jugador de la escena actual.
+        _playerController = playerController;
+
+        // Restaurar la habilidad de rugido.
+        if (HasBodyPart(BodyPartType.Torso))
+        {
+            _playerController.GainTorso();
+        }
+
+        // Restaurar la habilidad de arrastre.
+        if (HasBodyPart(BodyPartType.Arms))
+        {
+            _playerController.GainArms();
+        }
+
+        Debug.Log("Jugador registrado. Progreso restaurado.");
+    }
+
+    /// <summary>Registra el CanvasManager de la escena actual.</summary>
+    public void RegisterCanvasManager(CanvasManager canvasManager)
+    {
+        _canvasManager = canvasManager;
+    }
+
+    public void UnregisterCanvasManager(CanvasManager canvasManager)
+    {
+        if (_canvasManager == canvasManager)
+        {
+            _canvasManager = null;
+        }
     }
 
     public void UpdateUIRoar(float percentRemain)
     {
-        
-        _canvasManager.UpdateUIRoar(percentRemain);
+        if (_canvasManager != null)
+        {
+            _canvasManager.UpdateUIRoar(percentRemain);
+        }
     }
 
     public void UpdateUIDisguise(float percentRemain)
     {
-        
-        _canvasManager.UpdateUIDisguise(percentRemain);
+        if (_canvasManager != null)
+        {
+            _canvasManager.UpdateUIDisguise(percentRemain);
+        }
     }
 
     public void UpdateReconstruction(BodyPartType bodyPart)
     {
-        _canvasManager.UpdateReconstruction(bodyPart);
+        if (_canvasManager != null)
+        {
+            _canvasManager.UpdateReconstruction(bodyPart);
+        }
     }
 
     

@@ -219,6 +219,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   _maxFollowSpeed: 10
+  _moveSoundSpeedThreshold: 0.1
 --- !u!114 &8462244649066246852
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -256,11 +257,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 30a886d401118634a926cec684c06f3d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerRoar
-  _cooldownDuration: 1
-  _detectionRadius: 2
+  _roarDuration: 1
+  _cooldownDuration: 5
+  _detectionRadius: 6
   _roarLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  _shockwavePrefab: {fileID: 7148689151045398278, guid: 8c0c0229e1b95d64eba6f060380c750f, type: 3}
+  _shockwaveOffset: {x: 0, y: 0.25, z: 0}
+  _shockwaveDuration: 0.55
 --- !u!143 &3347536931467764517
 CharacterController:
   m_ObjectHideFlags: 0

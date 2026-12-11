@@ -233,8 +233,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 590355a28d3f0734eb22df364e0ec95e, type: 2}
-  m_sharedMaterial: {fileID: -7477223256144815143, guid: 590355a28d3f0734eb22df364e0ec95e, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 14f1a865217caaf4d97f4424e8d0b03f, type: 2}
+  m_sharedMaterial: {fileID: -928706437321765900, guid: 14f1a865217caaf4d97f4424e8d0b03f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -372,8 +372,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 590355a28d3f0734eb22df364e0ec95e, type: 2}
-  m_sharedMaterial: {fileID: -7477223256144815143, guid: 590355a28d3f0734eb22df364e0ec95e, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 14f1a865217caaf4d97f4424e8d0b03f, type: 2}
+  m_sharedMaterial: {fileID: -928706437321765900, guid: 14f1a865217caaf4d97f4424e8d0b03f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -400,12 +400,12 @@ MonoBehaviour:
   m_fontSize: 90
   m_fontSizeBase: 90
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 30
+  m_fontSizeMax: 90
   m_fontStyle: 0
   m_HorizontalAlignment: 1
-  m_VerticalAlignment: 512
+  m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -732,8 +732,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: TITULO DIALOGO
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 0d2bbb7f298c7de4b9b96a4c3fb8a73e, type: 2}
-  m_sharedMaterial: {fileID: 6023252280112374155, guid: 0d2bbb7f298c7de4b9b96a4c3fb8a73e, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 9732b8bf55adb8b4098f05c3ac266396, type: 2}
+  m_sharedMaterial: {fileID: 5751082054199258311, guid: 9732b8bf55adb8b4098f05c3ac266396, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1084,8 +1084,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: OBJETIVO ACTUAL
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 0d2bbb7f298c7de4b9b96a4c3fb8a73e, type: 2}
-  m_sharedMaterial: {fileID: 6023252280112374155, guid: 0d2bbb7f298c7de4b9b96a4c3fb8a73e, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 9732b8bf55adb8b4098f05c3ac266396, type: 2}
+  m_sharedMaterial: {fileID: 5751082054199258311, guid: 9732b8bf55adb8b4098f05c3ac266396, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

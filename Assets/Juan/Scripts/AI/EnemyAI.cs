@@ -252,6 +252,11 @@ public class EnemyAI : MonoBehaviour
             case EnemyState.Chase:
 
                 patrol.StopPatrol();
+
+                if (!respondingToAlert)
+                {
+                    AudioManager.Instance?.PlaySFX(SoundId.GuardHey);
+                }
  
                 agent.speed = chaseSpeed;
 

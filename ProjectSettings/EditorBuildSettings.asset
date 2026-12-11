@@ -6,6 +6,15 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Cristian/Scenes/MainMenu_Nivel0Ka.unity
+    guid: 1e848e8c67f2e5644aeeb96d63ed5467
+  - enabled: 1
+    path: Assets/Cristian/Scenes/Nivel1Ka_Integration.unity
+    guid: 267ab256dd489954993abe54ece82008
+  - enabled: 1
+    path: Assets/Juan/Scenes/Nivel2_Integration.unity
+    guid: 333789458225e17458adb28d582a1282
+  - enabled: 1
     path: Assets/Juan/Scenes/Nivel0_Nivel1_Integration.unity
     guid: 1a4aebc544b8a26458e354ac470bb7bc
   - enabled: 1
@@ -26,6 +35,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Ana folder/scenes/Nivel 1 Ka-copia.unity
     guid: 1490a316b978ded4085773c0f4bb5b12
+  - enabled: 0
+    path: Assets/KimBonilla/Level Design Scenes/assets level design/Nivel 2Ka.unity
+    guid: 4d01b2d2f1ca0ca408925985d2d8037a
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

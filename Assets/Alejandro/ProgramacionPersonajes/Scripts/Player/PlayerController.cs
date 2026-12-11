@@ -47,9 +47,24 @@ public class PlayerController : MonoBehaviour
         _roar = GetComponent<PlayerRoar>();
     }
 
+    private void Start()
+    {
+        // Registrar este jugador en el GameManager persistente.
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.RegisterPlayer(this);
+        }
+        else
+        {
+            Debug.LogError("No se encontro el GameManager.");
+        }
+    }
+
     private void Update()
     {
-        
+        if (GameManager.Instance == null)
+            return;
+
         if (_roar.IsOnCooldown)
         {
             GameManager.Instance.UpdateUIRoar(_roar.cooldownRemaining);
@@ -58,7 +73,7 @@ public class PlayerController : MonoBehaviour
         {
             GameManager.Instance.UpdateUIRoar(0);
         }
-        
+
         if (_disguiseHandler.IsOnCooldown)
         {
             GameManager.Instance.UpdateUIDisguise(_disguiseHandler.cooldownRemaining);
@@ -67,8 +82,6 @@ public class PlayerController : MonoBehaviour
         {
             GameManager.Instance.UpdateUIDisguise(0);
         }
-
-
     }
 
     private void OnEnable()
@@ -84,10 +97,11 @@ public class PlayerController : MonoBehaviour
         _moveAction.action.Enable();
         _disguiseAction.action.Enable();
         _pauseAction.action.Enable();
+        _roar.RoarEnded += OnRoarEnded;
 
-        
         if (_hasTorso)
         {
+            _roarAction.action.performed -= OnRoarPerformed;
             _roarAction.action.performed += OnRoarPerformed;
 
             _roarAction.action.Enable();
@@ -121,8 +135,12 @@ public class PlayerController : MonoBehaviour
 
         _moveAction.action.Disable();
         _disguiseAction.action.Disable();
+        _roar.RoarEnded -= OnRoarEnded;
 
-        
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.pauseStateChanged -= OnPauseStateChanged;
+        }
 
         if (_hasTorso)
         {
@@ -241,23 +259,25 @@ public class PlayerController : MonoBehaviour
 
     private void OnRoarPerformed(InputAction.CallbackContext context)
     {
-        if (_hasTorso && !_roar.IsOnCooldown) { 
+        if (_hasTorso && !_roar.IsRoaring && !_roar.IsOnCooldown)
+        {
+            if (_disguiseHandler.isDisguiseActive)
+            {
+                _disguiseHandler.NotifyOtherInput();
+            }
+
             Debug.Log("Roar activated");
             _movement.SetDirection(Vector2.zero);
             _roar.TryRoar();
         }
     }
 
-    private void OnRoarCanceled(InputAction.CallbackContext context)
+    private void OnRoarEnded()
     {
-        if (_hasTorso && _roar.IsRoaring ) { 
-            _roar.StopRoaring();
-            if (!_disguiseHandler.isDisguiseActive)
-            {
-                _movement.SetDirection(_moveAction.action.ReadValue<Vector2>());
-            }
+        if (!isPaused && !_disguiseHandler.isDisguiseActive)
+        {
+            _movement.SetDirection(_moveAction.action.ReadValue<Vector2>());
         }
-        Debug.Log("Roar Button released");
     }
 
     private void LateUpdate()
@@ -321,10 +341,13 @@ public class PlayerController : MonoBehaviour
         // Si está desactivado, OnEnable se encargará de habilitarlo.
         if (isActiveAndEnabled)
         {
+            _roarAction.action.performed -= OnRoarPerformed;
             _roarAction.action.performed += OnRoarPerformed;
-            _roarAction.action.canceled += OnRoarCanceled;
 
-            _roarAction.action.Enable();
+            if (!isPaused)
+            {
+                _roarAction.action.Enable();
+            }
         }
 
         Debug.Log("Torso adquirido: habilidad de rugido desbloqueada.");
@@ -332,12 +355,20 @@ public class PlayerController : MonoBehaviour
 
     public void GainArms()
     {
+        // Evitar desbloqueos y suscripciones duplicadas.
+        if (_hasArms)
+            return;
+
         _hasArms = true;
 
-        _dragAction.action.performed += OnDragPerformed;
-        _dragAction.action.canceled += OnDragCanceled;
+        // Habilitar la habilidad si el controlador esta activo.
+        if (isActiveAndEnabled)
+        {
+            _dragAction.action.performed += OnDragPerformed;
+            _dragAction.action.canceled += OnDragCanceled;
 
-        _dragAction.action.Enable();
+            _dragAction.action.Enable();
+        }
 
         Debug.Log("Brazos adquiridos: habilidad de arrastre desbloqueada.");
     }

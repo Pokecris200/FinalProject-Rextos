@@ -150,8 +150,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 9732b8bf55adb8b4098f05c3ac266396, type: 2}
+  m_sharedMaterial: {fileID: 5751082054199258311, guid: 9732b8bf55adb8b4098f05c3ac266396, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -287,8 +287,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Autor: Desconocido'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 14f1a865217caaf4d97f4424e8d0b03f, type: 2}
+  m_sharedMaterial: {fileID: -928706437321765900, guid: 14f1a865217caaf4d97f4424e8d0b03f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -424,8 +424,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: El Ultimo Navegante
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 9732b8bf55adb8b4098f05c3ac266396, type: 2}
+  m_sharedMaterial: {fileID: 5751082054199258311, guid: 9732b8bf55adb8b4098f05c3ac266396, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -562,8 +562,8 @@ MonoBehaviour:
   m_text: Esta pintura representa a un navegante solitario bajo un misterioso cielo
     violeta.
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 14f1a865217caaf4d97f4424e8d0b03f, type: 2}
+  m_sharedMaterial: {fileID: -928706437321765900, guid: 14f1a865217caaf4d97f4424e8d0b03f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -892,8 +892,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: museo.pieza de exhibicion
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 14f1a865217caaf4d97f4424e8d0b03f, type: 2}
+  m_sharedMaterial: {fileID: -928706437321765900, guid: 14f1a865217caaf4d97f4424e8d0b03f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1029,8 +1029,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 1894
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 14f1a865217caaf4d97f4424e8d0b03f, type: 2}
+  m_sharedMaterial: {fileID: -928706437321765900, guid: 14f1a865217caaf4d97f4424e8d0b03f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1255,6 +1255,18 @@ PrefabInstance:
       propertyPath: m_AnchorMin.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2168851699320739185, guid: 5439a1c61ed2ac241bef804d5b90055c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 846740784499458575}
+    - target: {fileID: 2168851699320739185, guid: 5439a1c61ed2ac241bef804d5b90055c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CanvasManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2168851699320739185, guid: 5439a1c61ed2ac241bef804d5b90055c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 2588610977606845517, guid: 5439a1c61ed2ac241bef804d5b90055c, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -1370,6 +1382,18 @@ PrefabInstance:
     - target: {fileID: 3517739021207101382, guid: 5439a1c61ed2ac241bef804d5b90055c, type: 3}
       propertyPath: m_Navigation.m_WrapAround
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3517739021207101382, guid: 5439a1c61ed2ac241bef804d5b90055c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 846740784499458575}
+    - target: {fileID: 3517739021207101382, guid: 5439a1c61ed2ac241bef804d5b90055c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CanvasManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3517739021207101382, guid: 5439a1c61ed2ac241bef804d5b90055c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 4462959778707664803, guid: 5439a1c61ed2ac241bef804d5b90055c, type: 3}
       propertyPath: m_Navigation.m_Mode
@@ -1761,7 +1785,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8545141570725201937, guid: f400f2877c3e92948baf5b566f8f4ca7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Restart
+      value: RestartLevel
       objectReference: {fileID: 0}
     - target: {fileID: 8545141570725201937, guid: f400f2877c3e92948baf5b566f8f4ca7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
@@ -1769,7 +1793,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8545141570725201937, guid: f400f2877c3e92948baf5b566f8f4ca7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
+      value: 
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

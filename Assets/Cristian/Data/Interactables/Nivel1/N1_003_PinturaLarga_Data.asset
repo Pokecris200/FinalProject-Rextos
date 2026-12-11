@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 892b33ff6d621e547b93b21b7511f0c4, type: 3}
+  m_Name: N1_003_PinturaLarga_Data
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableData
+  objectName: Pintura Larga
+  author: Generation
+  year: 2026
+  description: "\u201CObra: Alegor\xEDa del Commit de Medianoche\u201D. \u2018Composici\xF3n
+    creada por un gremio de 5 art\xEDfices. Representa la eterna lucha por conseguir
+    el visto bueno de los mentores antes de que el proyecto colapse por falta de
+    caf\xE9 y exceso de ramas en el repositorio\u2019. \nIncre\xEDble c\xF3mo capturaron
+    el p\xE1nico en los ojos de esos cinco."
+  previewImage: {fileID: 0}
