@@ -73,6 +73,7 @@ public class PlayerDragHandler : MonoBehaviour
         _dragOffset = closest.DragRigidbody.position - transform.position;
         _currentDraggable = closest;
         _currentDraggable.OnDragStarted();
+        Physics.IgnoreCollision(_characterController, _currentDraggable.DragCollider, true);
         return true;
     }
 
@@ -85,6 +86,7 @@ public class PlayerDragHandler : MonoBehaviour
         }
 
         _currentDraggable.OnDragEnded();
+        Physics.IgnoreCollision(_characterController, _currentDraggable.DragCollider, false);
         _currentDraggable = null;
     }
 
@@ -97,12 +99,15 @@ public class PlayerDragHandler : MonoBehaviour
 
         Rigidbody draggedBody = _currentDraggable.DragRigidbody;
         Vector3 targetPosition = transform.position + _dragOffset;
+        
 
         // Correction that closes the gap to the target. It is clamped so a blocked object
         // (wall, slope mismatch) never builds up a huge velocity.Using fixedDeltaTime for
         // physics simulation purposes
         Vector3 correction = (targetPosition - draggedBody.position) / Time.fixedDeltaTime;
         correction = Vector3.ClampMagnitude(correction, _maxFollowSpeed);
+
+        
 
         // Match the player's velocity and add the clamped correction.
         draggedBody.linearVelocity = _characterController.velocity + correction;

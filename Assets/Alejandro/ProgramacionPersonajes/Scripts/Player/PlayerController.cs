@@ -9,7 +9,6 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(PlayerMovement))]
 [RequireComponent(typeof(PlayerDragHandler))]
 [RequireComponent(typeof(PlayerDisguiseHandler))]
-[RequireComponent(typeof(PlayerColorChanger))]
 [RequireComponent(typeof(PlayerRoar))]
 public class PlayerController : MonoBehaviour
 {
@@ -17,20 +16,22 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private InputActionReference _moveAction;   // Vector2
     [SerializeField] private InputActionReference _dragAction;   // Button (hold to drag)
     [SerializeField] private InputActionReference _disguiseAction;  // Button (hold to change disguise)
-    [SerializeField] private InputActionReference _roarAction;  // Button (hold to change disguise)
+    [SerializeField] private InputActionReference _roarAction;  // Button (hold to roar) - pending change into press
+    [SerializeField] private InputActionReference _pauseAction; //Button (press to open pause menu)
+    private bool _hasTorso, _hasArms;
+    private bool isPaused;
 
-    private static readonly int SpeedHash = Animator.StringToHash("Speed");
-    private static readonly int WalkHash = Animator.StringToHash("Walk");
-    private static readonly int RugirHash = Animator.StringToHash("Rugir");
-    private static readonly int RoarHash = Animator.StringToHash("Roar");
-    private static readonly int PosarHash = Animator.StringToHash("Posar");
-    private static readonly int PoseHash = Animator.StringToHash("Pose");
-    private static readonly int PushHash = Animator.StringToHash("Push");
+    private static readonly int speedHash = Animator.StringToHash("Speed");
+    private static readonly int walkHash = Animator.StringToHash("Walk");
+    private static readonly int rugirHash = Animator.StringToHash("Rugir");
+    private static readonly int roarHash = Animator.StringToHash("Roar");
+    private static readonly int posarHash = Animator.StringToHash("Posar");
+    private static readonly int poseHash = Animator.StringToHash("Pose");
+    private static readonly int pushHash = Animator.StringToHash("Push");
 
     private PlayerMovement _movement;
     private PlayerDragHandler _dragHandler;
     private PlayerDisguiseHandler _disguiseHandler;
-    private PlayerColorChanger _colorChanger;
     private PlayerRoar _roar;
 
     private Animator _activeAnimator;
@@ -43,48 +44,149 @@ public class PlayerController : MonoBehaviour
         _movement = GetComponent<PlayerMovement>();
         _dragHandler = GetComponent<PlayerDragHandler>();
         _disguiseHandler = GetComponent<PlayerDisguiseHandler>();
-        _colorChanger = GetComponent<PlayerColorChanger>();
         _roar = GetComponent<PlayerRoar>();
+    }
+
+    private void Update()
+    {
+        
+        if (_roar.IsOnCooldown)
+        {
+            GameManager.Instance.UpdateUIRoar(_roar.cooldownRemaining);
+        }
+        else
+        {
+            GameManager.Instance.UpdateUIRoar(0);
+        }
+        
+        if (_disguiseHandler.IsOnCooldown)
+        {
+            GameManager.Instance.UpdateUIDisguise(_disguiseHandler.cooldownRemaining);
+        }
+        else
+        {
+            GameManager.Instance.UpdateUIDisguise(0);
+        }
+
+
     }
 
     private void OnEnable()
     {
         _moveAction.action.performed += OnMovePerformed;
         _moveAction.action.canceled += OnMoveCanceled;
-        _dragAction.action.performed += OnDragPerformed;
-        _dragAction.action.canceled += OnDragCanceled;
         _disguiseAction.action.performed += OnDisguisePerformed;
         _disguiseAction.action.canceled += OnDisguiseCanceled;
-        _roarAction.action.performed += OnRoarPerformed;
-        _roarAction.action.canceled += OnRoarCanceled;
+
+        _pauseAction.action.performed += OnPausePerformed;
 
 
         _moveAction.action.Enable();
-        _dragAction.action.Enable();
         _disguiseAction.action.Enable();
-        _roarAction.action.Enable();
+        _pauseAction.action.Enable();
+
         
+        if (_hasTorso)
+        {
+            _roarAction.action.performed += OnRoarPerformed;
+
+            _roarAction.action.Enable();
+        }
+
+        if (_hasArms)
+        {
+            _dragAction.action.performed += OnDragPerformed;
+            _dragAction.action.canceled += OnDragCanceled;
+
+            _dragAction.action.Enable();
+        }
+        isPaused = false;
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.pauseStateChanged += OnPauseStateChanged;
+            isPaused = GameManager.Instance.isPaused;
+        }
+        SetGameplayActionsEnabled(!isPaused);
+
     }
 
     private void OnDisable()
     {
         _moveAction.action.performed -= OnMovePerformed;
         _moveAction.action.canceled -= OnMoveCanceled;
-        _dragAction.action.performed -= OnDragPerformed;
-        _dragAction.action.canceled -= OnDragCanceled;
         _disguiseAction.action.performed -= OnDisguisePerformed;
         _disguiseAction.action.canceled -= OnDisguiseCanceled;
-        _roarAction.action.performed -= OnRoarPerformed;
-        _roarAction.action.canceled -= OnRoarCanceled;
 
-
+        _pauseAction.action.performed -= OnPausePerformed;
 
         _moveAction.action.Disable();
-        _dragAction.action.Disable();
         _disguiseAction.action.Disable();
-        _roarAction.action.Disable();
+
         
 
+        if (_hasTorso)
+        {
+            _roarAction.action.performed -= OnRoarPerformed;
+
+            _roarAction.action.Disable();
+        }
+
+        if (_hasArms)
+        {
+            _dragAction.action.performed -= OnDragPerformed;
+            _dragAction.action.canceled -= OnDragCanceled;
+
+            _dragAction.action.Disable();
+        }
+
+        SetGameplayActionsEnabled(false);
+        _pauseAction.action.Disable();
+
+    }
+
+    /// <summary>
+    /// Enables or disables move, drag and color. Disabling an action that is being held
+    /// cancels it, which runs the matching "canceled" handler (stop moving, release, restore color).
+    /// </summary>
+    private void SetGameplayActionsEnabled(bool isEnabled)
+    {
+        if (isEnabled)
+        {
+            _moveAction.action.Enable();
+            _disguiseAction.action.Enable();
+
+            if (_hasTorso)
+            {
+                _roarAction.action.Enable();
+            }
+
+            if (_hasArms)
+            {
+                _dragAction.action.Enable();
+            }
+
+        }
+        else
+        {
+            _moveAction.action.Disable();
+            _disguiseAction.action.Disable();
+            
+            if (_hasTorso)
+            {
+                _roarAction.action.Disable();
+            }
+
+            if (_hasArms)
+            {
+                _dragAction.action.Disable();
+            }
+        }
+    }
+
+
+    private void OnPauseStateChanged(bool isPaused)
+    {
+        SetGameplayActionsEnabled(!isPaused);
     }
 
     private void OnMovePerformed(InputAction.CallbackContext context)
@@ -103,43 +205,57 @@ public class PlayerController : MonoBehaviour
 
     private void OnDragPerformed(InputAction.CallbackContext context)
     {
-        // Starting a drag counts as a different input for the disguise action
-        _dragHandler.TryStartDrag();
+        if (_hasArms)
+        {
+            _dragHandler.TryStartDrag();
+        }
     }
 
     private void OnDragCanceled(InputAction.CallbackContext context)
     {
-        _dragHandler.StopDrag();
+        if (_hasArms)
+        {
+            _dragHandler.StopDrag();
+        }
     }
 
     private void OnDisguisePerformed(InputAction.CallbackContext context)
     {
-        _movement.SetDirection(Vector2.zero);
-        _disguiseHandler.Activate();
+        if (!_disguiseHandler.IsOnCooldown) { 
+            _movement.SetDirection(Vector2.zero);
+            _disguiseHandler.Activate();
+        }
     }
 
     private void OnDisguiseCanceled(InputAction.CallbackContext context)
     {
-        _disguiseHandler.Deactivate();
-        if (!_roar.IsRoaring)
+        if ((!_disguiseHandler.IsOnCooldown) && _disguiseHandler.isDisguiseActive)
         {
-            _movement.SetDirection(_moveAction.action.ReadValue<Vector2>());
+            _disguiseHandler.Deactivate();
+            if (!_roar.IsRoaring)
+            {
+                _movement.SetDirection(_moveAction.action.ReadValue<Vector2>());
+            }
         }
     }
 
     private void OnRoarPerformed(InputAction.CallbackContext context)
     {
-        Debug.Log("Roar activated");
-        _movement.SetDirection(Vector2.zero);
-        _roar.TryRoar();
+        if (_hasTorso && !_roar.IsOnCooldown) { 
+            Debug.Log("Roar activated");
+            _movement.SetDirection(Vector2.zero);
+            _roar.TryRoar();
+        }
     }
 
     private void OnRoarCanceled(InputAction.CallbackContext context)
     {
-        _roar.StopRoaring();
-        if (!_disguiseHandler.isDisguiseActive)
-        {
-            _movement.SetDirection(_moveAction.action.ReadValue<Vector2>());
+        if (_hasTorso && _roar.IsRoaring ) { 
+            _roar.StopRoaring();
+            if (!_disguiseHandler.isDisguiseActive)
+            {
+                _movement.SetDirection(_moveAction.action.ReadValue<Vector2>());
+            }
         }
         Debug.Log("Roar Button released");
     }
@@ -179,13 +295,13 @@ public class PlayerController : MonoBehaviour
         bool isMoving = _movement.isMoving && !isDisguised && !isRoaring;
         float speed = isMoving ? _movement.currentSpeed : 0f;
 
-        if (_availableAnimatorParams.Contains(SpeedHash)) _activeAnimator.SetFloat(SpeedHash, speed);
-        if (_availableAnimatorParams.Contains(WalkHash)) _activeAnimator.SetBool(WalkHash, isMoving);
-        if (_availableAnimatorParams.Contains(RugirHash)) _activeAnimator.SetBool(RugirHash, isRoaring);
-        if (_availableAnimatorParams.Contains(RoarHash)) _activeAnimator.SetBool(RoarHash, isRoaring);
-        if (_availableAnimatorParams.Contains(PosarHash)) _activeAnimator.SetBool(PosarHash, isDisguised);
-        if (_availableAnimatorParams.Contains(PoseHash)) _activeAnimator.SetBool(PoseHash, isDisguised);
-        if (_availableAnimatorParams.Contains(PushHash)) _activeAnimator.SetBool(PushHash, isDragging);
+        if (_availableAnimatorParams.Contains(speedHash)) _activeAnimator.SetFloat(speedHash, speed);
+        if (_availableAnimatorParams.Contains(walkHash)) _activeAnimator.SetBool(walkHash, isMoving);
+        if (_availableAnimatorParams.Contains(rugirHash)) _activeAnimator.SetBool(rugirHash, isRoaring);
+        if (_availableAnimatorParams.Contains(roarHash)) _activeAnimator.SetBool(roarHash, isRoaring);
+        if (_availableAnimatorParams.Contains(posarHash)) _activeAnimator.SetBool(posarHash, isDisguised);
+        if (_availableAnimatorParams.Contains(poseHash)) _activeAnimator.SetBool(poseHash, isDisguised);
+        if (_availableAnimatorParams.Contains(pushHash)) _activeAnimator.SetBool(pushHash, isDragging);
     }
 
     public bool IsDisguised()
@@ -193,4 +309,45 @@ public class PlayerController : MonoBehaviour
         return _disguiseHandler.isDisguiseActive;
     }
 
+    public void GainTorso()
+    {
+        // Evita desbloquear la habilidad más de una vez.
+        if (_hasTorso)
+            return;
+
+        _hasTorso = true;
+
+        // Si el controlador está activo, habilita el rugido inmediatamente.
+        // Si está desactivado, OnEnable se encargará de habilitarlo.
+        if (isActiveAndEnabled)
+        {
+            _roarAction.action.performed += OnRoarPerformed;
+            _roarAction.action.canceled += OnRoarCanceled;
+
+            _roarAction.action.Enable();
+        }
+
+        Debug.Log("Torso adquirido: habilidad de rugido desbloqueada.");
+    }
+
+    public void GainArms()
+    {
+        _hasArms = true;
+
+        _dragAction.action.performed += OnDragPerformed;
+        _dragAction.action.canceled += OnDragCanceled;
+
+        _dragAction.action.Enable();
+
+        Debug.Log("Brazos adquiridos: habilidad de arrastre desbloqueada.");
+    }
+
+    private void OnPausePerformed(InputAction.CallbackContext context)
+    {
+        // The manager sends the message; the pause menu decides what to show.
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.RequestPause();
+        }
+    }
 }
